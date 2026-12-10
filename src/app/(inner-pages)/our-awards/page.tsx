@@ -7,7 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import { awardsData, AwardItem } from '@/data/siteData';
-import { getAwards } from '@/lib/cmsClient';
+import { getAwards, getBackendMediaUrl } from '@/lib/cmsClient';
 import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
@@ -101,7 +101,7 @@ export default function OurAwardsPage() {
             <div className="group relative overflow-hidden rounded-[24px] sm:rounded-[32px] border border-slate-200/90 bg-slate-950 p-2 sm:p-3 shadow-2xl">
               <div className="relative aspect-video w-full overflow-hidden rounded-[20px] sm:rounded-[26px] bg-black">
                 <video
-                  src="/testimonis/awardvideo.mp4"
+                  src={getBackendMediaUrl('/uploads/media/awardvideo.mp4')}
                   controls
                   playsInline
                   autoPlay

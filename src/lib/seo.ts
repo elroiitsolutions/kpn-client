@@ -16,7 +16,7 @@ export async function getSeoMetadata(
     const apiBase = getCmsApiBaseUrl();
     const res = await fetch(
       `${apiBase}/seo/by-path?path=${encodeURIComponent(pagePath)}`,
-      { cache: 'no-store' }
+      { cache: 'no-store', signal: AbortSignal.timeout(1500) }
     );
     if (res.ok) {
       const json = await res.json();

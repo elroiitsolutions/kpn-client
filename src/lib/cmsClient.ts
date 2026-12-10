@@ -580,6 +580,8 @@ export async function getVideos(): Promise<VideoItemCMS[]> {
   return [];
 }
 
+export { getBackendMediaUrl } from './mediaUrl';
+
 export interface CareerItem {
   id: string;
   _id?: string;

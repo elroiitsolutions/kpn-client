@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getBackendMediaUrl } from '@/lib/cmsClient';
 
 // In-memory session tracking across client-side router navigations
 let hasIntroPlayedInClient = false;
@@ -190,8 +191,7 @@ export default function FullScreenVideoEntry() {
               backfaceVisibility: 'hidden',
             }}
           >
-            <source src="/entry/logo-loader.webm" type="video/webm" />
-            <source src="/entry/logo-loader.webm" type="video/webm" />
+            <source src={getBackendMediaUrl('/uploads/media/logo-loader.webm')} type="video/webm" />
             Your browser does not support video playback.
           </video>
         </div>

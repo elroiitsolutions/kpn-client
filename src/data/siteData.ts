@@ -1,3 +1,5 @@
+import { getBackendMediaUrl } from '@/lib/mediaUrl';
+
 export const navigationLinks = [
   { label: 'Home', href: '/' },
   {
@@ -145,7 +147,7 @@ const rawProjectsData: ProjectItem[] = [
     status: 'Ongoing',
     budget: '₹ 30L Onwards',
     image: '/images/projects/apt_dgm_monica.jpg',
-    brochureUrl: '/brouchure/DGM Monika Brouchure (4).pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/DGM Monika Brouchure (4).pdf'),
     description: 'DGM Monica Residency offers premium 1 & 2 BHK ready-to-move apartment residences in Guduvanchery. Built with RCC framed structure, 100% Vaastu compliance, smart lifts, power backup, CCTV security, and premium specifications including Vitrified tile flooring, Teak wood doors, and UPVC sliding windows.',
     highlights: [
       '1 & 2 BHK Ready-to-Move Apartments (639 - 996 Sq.Ft.)',
@@ -207,7 +209,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 2799/Sq.Ft',
     image: '/images/projects/plot_marvel.jpg',
     plotSizes: '458 - 2171 Sq.Ft.',
-    brochureUrl: '/brouchure/Marvel Township Broucher.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/Marvel Township Broucher.pdf'),
     description: 'KPN Marvel Township offers premium residential township and villa plots across Phase I, Phase II & Phase III in Urapakkam, situated just 10 minutes from GST Road and 5 km from Kilambakkam Bus Terminus. Designed for seamless lifestyle living with black top roads, LED street lights, mini theatre, parks, yoga zone, walking tracks, and children play area.',
     highlights: [
       'Township & Villa Plots Promising A Seamless Lifestyle Experience',
@@ -342,7 +344,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 3299/Sq.Ft',
     image: '/images/projects/plot_sri_ranga_nagar.png',
     plotSizes: '447 - 1536 Sq.Ft.',
-    brochureUrl: '/brouchure/SriRangaNagar-4-Page.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/SriRangaNagar-4-Page.pdf'),
     description: 'Sri Ranga Nagar by Ranga Realty & KPN Promoters features 71 premium residential plots in Nenmeli, Chengalpattu with sizes ranging from 447 to 1536 Sq.Ft. Perfectly planned with 30 ft and 23 ft wide black top roads, LED street lighting, storm water drainage, 24/7 security, gated community infrastructure, and 100% Vaastu compliance near key educational institutions, hospitals, and transit points.',
     highlights: [
       'Gated Community Residential Plots with 24/7 Security & CCTV',
@@ -420,7 +422,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 4500/Sq.Ft',
     image: '/images/projects/plot_avp_kanagam_avenue.jpg',
     plotSizes: '1000 - 1733 Sq.Ft.',
-    brochureUrl: '/brouchure/AVP Kanagam Avenue Brouchure (1) (1).pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/AVP Kanagam Avenue Brouchure (1).pdf'),
     description: 'AVP Kanagam Avenue features premium CMDA & RERA approved residential plots strategically positioned along GST Road in Guduvanchery. Offering exceptional value appreciation, close proximity to Kilambakkam Bus Terminus, Chennai Metro Phase 2 extension, and elevated corridors.',
     highlights: [
       '5 Minutes Drive off GST Road',
@@ -482,7 +484,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 3500/Sq.Ft',
     image: '/images/projects/plot_avp_kanagam_nagar.jpg',
     plotSizes: '714 - 2106 Sq.Ft.',
-    brochureUrl: '/brouchure/AVP Kanagam Nagar - 4 Side.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/AVP Kanagam Nagar - 4 Side.pdf'),
     description: 'AVP Kanagam Nagar offers premium DTCP & RERA approved residential layout plots (Approval No: 213/2025, 10/2026; TNRERA/35/LO/4519/2025) located in Kalivanthapattu, Guduvanchery, just 15 minutes from GST Road. Spanning Phase I & Phase II, this project provides ideal plot extents ranging from 714 to 2106 Sq.Ft., surrounded by top educational institutions, transport hubs, and rapid commercial corridors.',
     highlights: [
       'DTCP & RERA Approved Layout (TNRERA/35/LO/4519/2025)',
@@ -660,7 +662,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 2999/Sq.Ft',
     image: '/images/projects/plot_marvel.jpg',
     plotSizes: '770 - 1,545 Sq.Ft.',
-    brochureUrl: '/brouchure/KPN Blue Meadows - Brochure.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/KPN Blue Meadows - Brochure.pdf'),
     description: 'KPN Blue Meadows is a premium CMDA & RERA approved residential plotted township in Pandur, Guduvanchery. Offering clear title deeds, 24x7 security, blacktop roads, streetlights, and strategic access to GST Road and Kilambakkam Bus Terminus.',
     highlights: [
       'CMDA & RERA Approved Residential Township',

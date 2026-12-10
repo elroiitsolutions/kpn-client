@@ -8,6 +8,7 @@ import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
 import StaggerContainer from '@/components/animation/StaggerContainer';
 import StaggerItem from '@/components/animation/StaggerItem';
+import { getBackendMediaUrl } from '@/lib/cmsClient';
 
 export default function AboutIntroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -195,7 +196,7 @@ export default function AboutIntroSection() {
               preload="metadata"
               className="h-full w-full object-cover"
             >
-              <source src="/images/about/cp-meet-oct-2025.mp4" type="video/mp4" />
+              <source src={getBackendMediaUrl('/uploads/media/cp-meet-oct-2025.mp4')} type="video/mp4" />
             </video>
 
             {/* Subtle dark gradient overlay */}
@@ -479,7 +480,7 @@ export default function AboutIntroSection() {
                     preload="metadata"
                     className="h-full w-full object-cover"
                   >
-                    <source src="/images/about/omega-town-reel.mp4" type="video/mp4" />
+                    <source src={getBackendMediaUrl('/uploads/media/omega-town-reel.mp4')} type="video/mp4" />
                     Your browser does not support the video tag.
                   </video>
 

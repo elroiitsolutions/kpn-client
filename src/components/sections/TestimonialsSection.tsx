@@ -10,7 +10,7 @@ import {
   formatVideoEmbedUrl,
   getYouTubeThumbnail,
 } from '@/components/sections/VideoTestimonialsSection';
-import { getVideos, getTestimonials } from '@/lib/cmsClient';
+import { getVideos, getTestimonials, getBackendMediaUrl } from '@/lib/cmsClient';
 
 // Authentic Google Multi-Color G Icon SVG
 function GoogleIcon({ className = 'h-5 w-5' }: { className?: string }) {
@@ -236,7 +236,7 @@ export default function TestimonialsSection() {
               const formattedUrl =
                 v.videoUrl && v.videoUrl.trim() !== '' && !v.videoUrl.includes('dQw4w9WgXcQ')
                   ? formatVideoEmbedUrl(v.videoUrl)
-                  : '/testimonis/test1.mp4';
+                  : getBackendMediaUrl('/uploads/media/test1.mp4');
               const thumb =
                 v.thumbnailUrl ||
                 getYouTubeThumbnail(v.videoUrl) ||
@@ -540,7 +540,7 @@ export default function TestimonialsSection() {
                 preload="auto"
                 className="h-full w-full object-cover"
               >
-                <source src="/testimonis/test1.mp4" type="video/mp4" />
+                <source src={getBackendMediaUrl('/uploads/media/test1.mp4')} type="video/mp4" />
               </video>
 
               {/* Subtle dark gradient overlay */}

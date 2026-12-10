@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
+import { getBackendMediaUrl } from '@/lib/cmsClient';
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -180,7 +181,7 @@ export default function HeroSection() {
           backfaceVisibility: 'hidden',
         }}
       >
-        <source src="/images/videos/hero-bg.mp4" type="video/mp4" />
+        <source src={getBackendMediaUrl('/uploads/media/hero-bg.mp4')} type="video/mp4" />
       </video>
 
       {/* Subtle overlay for clear daytime video visibility while keeping white text readable */}

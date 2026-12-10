@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X, Star, CheckCircle, MapPin, Clock } from 'lucide-react';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
-import { getVideos } from '@/lib/cmsClient';
+import { getVideos, getBackendMediaUrl } from '@/lib/cmsClient';
 import { isUnoptimizedSrc } from '@/lib/imageUtils';
 
 export interface VideoTestimonial {
@@ -54,7 +54,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'The craftsmanship, transparent documentation, and on-schedule handover gave our family absolute peace of mind.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4', // Clean embed URL (or direct mp4)
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'), // Clean embed URL (or direct mp4)
     verifiedYear: 'Handover 2024',
   },
   {
@@ -69,7 +69,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'Black-top roads, streetlights, and parks were ready before registration. Exceptional infrastructure quality.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4',
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'),
     verifiedYear: 'Registered 2024',
   },
   {
@@ -84,7 +84,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'As an NRI, remote verification was seamless. The KPN executive team provided weekly photo updates and prompt assistance.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1574958269340-fa927503f3dd?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4',
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'),
     verifiedYear: 'NRI Investor 2025',
   },
   {
@@ -99,7 +99,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'Clear titles, CMDA & RERA approvals with zero hidden costs. Truly the most reliable developer we have ever worked with.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4',
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'),
     verifiedYear: 'Verified Owner 2024',
   },
   {
@@ -114,7 +114,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'From custom interior suggestions to swift bank loan facilitation, the KPN team stood by us at every single milestone.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4',
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'),
     verifiedYear: 'Handover 2025',
   },
   {
@@ -129,7 +129,7 @@ export const videoTestimonialsData: VideoTestimonial[] = [
     quote: 'Proximity to Kilambakkam terminus and high appreciation potential made this the smartest land investment for our portfolio.',
     rating: 5,
     thumbnail: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&auto=format&fit=crop&q=80',
-    videoUrl: '/testimonis/test1.mp4',
+    videoUrl: getBackendMediaUrl('/uploads/media/test1.mp4'),
     verifiedYear: 'Verified Investor 2025',
   },
 ];
@@ -151,7 +151,7 @@ export default function VideoTestimonialsSection() {
               const formattedUrl =
                 v.videoUrl && v.videoUrl.trim() !== '' && !v.videoUrl.includes('dQw4w9WgXcQ')
                   ? formatVideoEmbedUrl(v.videoUrl)
-                  : '/testimonis/test1.mp4';
+                  : getBackendMediaUrl('/uploads/media/test1.mp4');
               const thumb =
                 v.thumbnailUrl ||
                 getYouTubeThumbnail(v.videoUrl) ||
