@@ -1,6 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
+
+export async function generateMetadata() {
+  return getSeoMetadata('/joint-development', {
+    title: 'Joint Development | KPN Promoters',
+    description: 'Unlock prime land potential with transparent joint venture development and assured returns.',
+    keywords: 'joint development chennai, land joint venture, kpn promoters',
+  });
+}
 
 export default function JointDevelopmentPage() {
   return (

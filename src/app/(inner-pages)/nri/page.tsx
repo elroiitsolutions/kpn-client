@@ -1,9 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
-export const metadata = {
-  title: 'NRI Services - KPN Promoters',
-};
+
+export async function generateMetadata() {
+  return getSeoMetadata('/nri', {
+    title: 'NRI Services | KPN Promoters',
+    description: 'Seamless end-to-end real estate solutions, property management, and plot investments tailored for global Indians.',
+    keywords: 'nri real estate chennai, nri plot investment, kpn promoters nri',
+  });
+}
 
 export default function NRIPage() {
   return (

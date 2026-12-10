@@ -1,6 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
+
+export async function generateMetadata() {
+  return getSeoMetadata('/industrial', {
+    title: 'Industrial & Warehousing | KPN Promoters',
+    description: 'Industrial land, warehousing, and manufacturing corridors engineered for operational excellence.',
+    keywords: 'industrial land chennai, warehousing plots, kpn promoters industrial',
+  });
+}
 
 export default function IndustrialPage() {
   return (

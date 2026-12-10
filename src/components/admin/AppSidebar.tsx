@@ -22,6 +22,7 @@ import {
   PartyPopper,
   Briefcase,
   UserCheck,
+  Globe,
 } from 'lucide-react';
 
 import {
@@ -73,6 +74,7 @@ const navigationItems = [
       // { title: 'Homepage', url: '/admin/cms/home', icon: Home },
       { title: 'Menu Navigation', url: '/admin/cms/menu', icon: MenuIcon },
       { title: 'Footer', url: '/admin/cms/footer', icon: PanelBottom },
+      { title: 'SEO & Meta Tags', url: '/admin/seo', icon: Globe },
     ],
   },
   {

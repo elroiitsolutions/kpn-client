@@ -1,10 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 
-export const metadata = {
-  title: 'Channel Partners - KPN Promoters',
-};
+export async function generateMetadata() {
+  return getSeoMetadata('/channel-partners', {
+    title: 'Channel Partners | KPN Promoters',
+    description: 'Collaborate with KPN Promoters as a channel partner for high-demand residential plots in Chennai.',
+    keywords: 'real estate channel partner chennai, kpn promoters partner',
+  });
+}
 
 export default function ChannelPartnersPage() {
   return (

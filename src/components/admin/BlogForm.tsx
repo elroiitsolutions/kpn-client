@@ -47,6 +47,7 @@ export default function BlogForm({ initialData, isEdit = false }: BlogFormProps)
     tags: initialData?.tags?.join(', ') || 'Real Estate, Chennai, Home Buying',
     seoTitle: initialData?.seoTitle || '',
     seoDescription: initialData?.seoDescription || '',
+    seoKeywords: initialData?.seoKeywords || '',
   });
 
   const handleTitleChange = (val: string) => {
@@ -432,6 +433,50 @@ In a world brimming with opportunities, it's disheartening to know that not ever
             placeholder="Real Estate, Chennai, Investment, Advice"
             className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#f12131]"
           />
+        </div>
+
+        <div className="pt-4 border-t border-slate-100 space-y-4">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#29247c]">
+            SEO Meta Tags
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                SEO Meta Title
+              </label>
+              <input
+                type="text"
+                value={formData.seoTitle}
+                onChange={(e) => setFormData({ ...formData, seoTitle: e.target.value })}
+                placeholder="Optional custom title for Google search"
+                className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#f12131]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                SEO Meta Keywords (comma-separated)
+              </label>
+              <input
+                type="text"
+                value={formData.seoKeywords}
+                onChange={(e) => setFormData({ ...formData, seoKeywords: e.target.value })}
+                placeholder="e.g., plots in chennai, dtcp plots, kpn promoters"
+                className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 text-xs font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#f12131]"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              SEO Meta Description
+            </label>
+            <textarea
+              rows={2}
+              value={formData.seoDescription}
+              onChange={(e) => setFormData({ ...formData, seoDescription: e.target.value })}
+              placeholder="Optional summary shown in Google search results (150-160 characters)"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#f12131]"
+            />
+          </div>
         </div>
       </div>
     </form>

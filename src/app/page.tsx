@@ -1,3 +1,4 @@
+import { getSeoMetadata } from '@/lib/seo';
 import FullScreenVideoEntry from '@/components/sections/FullScreenVideoEntry';
 import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
@@ -12,6 +13,14 @@ import BlogSection from '@/components/sections/BlogSection';
 import ContactFormSection from '@/components/sections/ContactFormSection';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
+
+export async function generateMetadata() {
+  return getSeoMetadata('/', {
+    title: 'KPN Promoters - Real Estate Developers in Chennai',
+    description: 'Landmark real estate projects that deliver lasting value to investors and communities.',
+    keywords: 'KPN Promoters, plots in chennai, dtcp approved plots, real estate developers chennai',
+  });
+}
 
 export default function Home() {
   return (

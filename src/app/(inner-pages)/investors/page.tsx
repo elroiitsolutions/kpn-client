@@ -1,6 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
+
+export async function generateMetadata() {
+  return getSeoMetadata('/investors', {
+    title: 'Investor Relations | KPN Promoters',
+    description: 'High-yield real estate investments and strategic wealth creation across Chennai growth corridors.',
+    keywords: 'real estate investment chennai, land investment, kpn promoters investors',
+  });
+}
 
 export default function InvestorsPage() {
   return (
