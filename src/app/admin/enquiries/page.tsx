@@ -20,17 +20,42 @@ import {
   SelectItem,
 } from '@/components/ui/select';
 
-export interface FormCategoryMeta {
+interface FormCategoryMeta {
   key: string;
   label: string;
   badgeColor: string;
   icon: string;
 }
 
-export function getEnquiryFormCategory(e: any): FormCategoryMeta {
+function getEnquiryFormCategory(e: any): FormCategoryMeta {
   const source = (e.source || '').toLowerCase();
   const project = (e.projectName || '').toLowerCase();
   const message = (e.message || '').toLowerCase();
+
+  // Career Application
+  if (source.includes('career')) {
+    return {
+      key: 'Careers',
+      label: 'Career Application',
+      badgeColor: 'bg-sky-50 text-sky-700 border-sky-200/90',
+      icon: '💼',
+    };
+  }
+
+  // 0. New Project Launch Announcement / Floating Ad
+  if (
+    source.includes('launch') ||
+    source.includes('floating') ||
+    project.includes('guduvancherry') ||
+    message.includes('guduvancherry')
+  ) {
+    return {
+      key: 'New Launch',
+      label: 'New Launch Announcement',
+      badgeColor: 'bg-rose-50 text-[#f12131] border-rose-200/90',
+      icon: '🚀',
+    };
+  }
 
   // 1. Joint Development Form
   if (
@@ -158,6 +183,7 @@ export function getEnquiryFormCategory(e: any): FormCategoryMeta {
 
 const FORM_FILTER_OPTIONS = [
   { value: 'All', label: 'All Forms & Sources', icon: '📋' },
+  { value: 'New Launch', label: 'New Project Launch Ads', icon: '🚀' },
   { value: 'Joint Development', label: 'Joint Development Form', icon: '🤝' },
   { value: 'Investors', label: 'Investor Relations', icon: '📈' },
   { value: 'Our Venture', label: 'Our Venture', icon: '🚀' },
@@ -190,7 +216,10 @@ export default function AdminEnquiriesPage() {
     try {
       const res = await api.get('/enquiries');
       if (res.success) {
-        setEnquiries(res.data || []);
+        const salesEnquiries = (res.data || []).filter(
+          (e: any) => !(e.source || '').toLowerCase().includes('career')
+        );
+        setEnquiries(salesEnquiries);
       }
     } catch (err) {
       console.warn('Failed to load enquiries:', err);
@@ -341,6 +370,7 @@ export default function AdminEnquiriesPage() {
   const formCounts = useMemo(() => {
     const counts: Record<string, number> = {
       All: enquiries.length,
+      'New Launch': 0,
       'Joint Development': 0,
       'Investors': 0,
       'Our Venture': 0,
@@ -660,7 +690,7 @@ export default function AdminEnquiriesPage() {
                             {enquiry.name}
                           </span>
                           <span className="text-[10px] text-slate-400">
-                            {new Date(enquiry.createdAt).toLocaleDateString()}
+                            {new Date(enquiry.createdAt).toLocaleDateString('en-GB')}
                           </span>
                         </td>
 
@@ -808,7 +838,7 @@ export default function AdminEnquiriesPage() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
-                      Lead captured on {new Date(selectedEnquiry.createdAt).toLocaleString()}
+                      Lead captured on {new Date(selectedEnquiry.createdAt).toLocaleString('en-GB')}
                     </p>
                   </div>
 
@@ -946,7 +976,7 @@ export default function AdminEnquiriesPage() {
                             </span>
                           </div>
                           <span className="text-[10px] text-slate-400 block mt-0.5">
-                            📞 {comp.phone} • {new Date(comp.createdAt).toLocaleDateString()}
+                            📞 {comp.phone} • {new Date(comp.createdAt).toLocaleDateString('en-GB')}
                           </span>
                         </div>
 
@@ -1057,7 +1087,7 @@ export default function AdminEnquiriesPage() {
                     <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
                       <p className="font-semibold text-slate-800">{note.text}</p>
                       <span className="text-[10px] text-slate-400 mt-1 block">
-                        By {note.author} • {new Date(note.createdAt).toLocaleDateString()}
+                        By {note.author} • {new Date(note.createdAt).toLocaleDateString('en-GB')}
                       </span>
                     </div>
                   ))

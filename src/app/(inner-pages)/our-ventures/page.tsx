@@ -1,10 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 
-export const metadata = {
-  title: 'Our Venture - KPN Promoters',
-};
+export async function generateMetadata() {
+  return getSeoMetadata('/our-ventures', {
+    title: 'Our Ventures | KPN Promoters',
+    description: 'Explore KPN Promoters ventures and strategic real estate collaborations.',
+    keywords: 'kpn promoters ventures, real estate partnerships chennai',
+  });
+}
 
 export default function OurVenturePage() {
   return (

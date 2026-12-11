@@ -20,6 +20,9 @@ import {
   LogOut,
   PlusCircle,
   PartyPopper,
+  Briefcase,
+  UserCheck,
+  Globe,
 } from 'lucide-react';
 
 import {
@@ -43,6 +46,7 @@ const navigationItems = [
     items: [
       { title: 'Dashboard', url: '/admin', icon: LayoutDashboard },
       { title: 'Enquiries', url: '/admin/enquiries', icon: Inbox },
+      { title: 'Career Enquiries', url: '/admin/career-enquiries', icon: UserCheck },
     ],
   },
   {
@@ -59,8 +63,9 @@ const navigationItems = [
       { title: 'Celebrations', url: '/admin/celebrations', icon: PartyPopper },
       // { title: 'Media Library', url: '/admin/media', icon: ImageIcon },
       { title: 'Awards', url: '/admin/awards', icon: Trophy },
+      { title: 'Careers', url: '/admin/careers', icon: Briefcase },
       { title: 'Testimonials', url: '/admin/testimonials', icon: MessageSquareQuote },
-      // { title: 'Videos', url: '/admin/videos', icon: Video },
+      { title: 'Videos', url: '/admin/videos', icon: Video },
     ],
   },
   {
@@ -69,6 +74,7 @@ const navigationItems = [
       // { title: 'Homepage', url: '/admin/cms/home', icon: Home },
       { title: 'Menu Navigation', url: '/admin/cms/menu', icon: MenuIcon },
       { title: 'Footer', url: '/admin/cms/footer', icon: PanelBottom },
+      { title: 'SEO & Meta Tags', url: '/admin/seo', icon: Globe },
     ],
   },
   {

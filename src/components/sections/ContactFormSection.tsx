@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import RunningPillBadge from '../ui/RunningPillBadge';
 import FadeIn from '../animation/FadeIn';
 import { submitEnquiry } from '@/lib/cmsClient';
@@ -101,7 +102,7 @@ export default function ContactFormSection() {
       className="relative z-10 bg-white pb-20 pt-10 rounded-b-[40px] md:rounded-b-[60px]"
       id="contact"
     >
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         {/* Background Wrapper with KPN-Marvel-Township-Urapakkam.jpg */}
         <FadeIn direction="up" distance={30}>
           <div
@@ -116,15 +117,21 @@ export default function ContactFormSection() {
             {/* Form Card */}
             <div className="relative z-10 mx-auto max-w-4xl rounded-[32px] bg-white p-8 md:p-14 shadow-2xl overflow-hidden">
               {/* Left Building Outline */}
-              <img
+              <Image
                 src="/images/building/h1_shape.png"
                 alt="Building blueprint left"
+                width={320}
+                height={256}
+                style={{ width: 'auto' }}
                 className="absolute bottom-0 left-0 h-40 sm:h-52 md:h-64 w-auto opacity-60 pointer-events-none object-contain select-none z-0"
               />
               {/* Right Building Outline */}
-              <img
+              <Image
                 src="/images/building/h1_shape.png"
                 alt="Building blueprint right"
+                width={320}
+                height={256}
+                style={{ width: 'auto' }}
                 className="absolute bottom-0 right-0 h-40 sm:h-52 md:h-64 w-auto opacity-60 pointer-events-none object-contain select-none z-0 scale-x-[-1]"
               />
 

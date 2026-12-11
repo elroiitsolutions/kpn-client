@@ -2,15 +2,16 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { projectsData, ProjectItem } from '@/data/siteData';
 import { getProjects } from '@/lib/cmsClient';
+import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import { useWishlistCompare } from '@/context/WishlistCompareContext';
 import {
   Scale,
   Trash2,
-  Heart,
   ArrowRight,
   CheckCircle,
   Building,
@@ -24,8 +25,7 @@ import {
 import FadeIn from '@/components/animation/FadeIn';
 
 export default function ComparePage() {
-  const { compareIds, toggleCompare, clearCompare, toggleWishlist, isInWishlist } =
-    useWishlistCompare();
+  const { compareIds, toggleCompare, clearCompare } = useWishlistCompare();
 
   const [allProjects, setAllProjects] = useState<ProjectItem[]>(projectsData);
   const [isLoading, setIsLoading] = useState(true);
@@ -97,18 +97,6 @@ export default function ComparePage() {
     } else {
       toggleCompare(project.id);
     }
-  };
-
-  const isProjectInWishlist = (project: any) => {
-    return (
-      isInWishlist(project.id) ||
-      (project._id && isInWishlist(project._id)) ||
-      (project.slug && isInWishlist(project.slug))
-    );
-  };
-
-  const handleToggleWishlist = (project: any) => {
-    toggleWishlist(project.id || project._id || project.slug);
   };
 
   return (
@@ -211,10 +199,13 @@ export default function ComparePage() {
                           </button>
 
                           <div className="relative h-48 w-full overflow-hidden rounded-2xl mb-4 shadow-md bg-slate-100">
-                            <img
+                            <Image
                               src={project.image || '/images/projects/project_1.jpg'}
                               alt={project.name}
-                              className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              fill
+                              sizes="(max-width: 768px) 100vw, 33vw"
+                              unoptimized={isUnoptimizedSrc(project.image)}
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
                             />
                             <div className="absolute top-3 left-3 flex flex-col gap-1">
                               <span className="rounded-full bg-[#f12131] px-3 py-1 text-[11px] font-extrabold text-white shadow-md">
@@ -233,25 +224,13 @@ export default function ComparePage() {
                             <MapPin className="h-3.5 w-3.5 text-[#f12131] shrink-0" /> {project.location}
                           </p>
 
-                          <div className="mt-4 flex items-center gap-2">
+                          <div className="mt-4">
                             <Link
                               href={`/projects/${project.slug}`}
-                              className="flex-1 rounded-full bg-[#f12131] py-2.5 text-center text-xs font-extrabold text-white hover:bg-[#d91d2c] transition-all shadow-sm"
+                              className="block w-full rounded-full bg-[#f12131] py-2.5 text-center text-xs font-extrabold text-white hover:bg-[#d91d2c] transition-all shadow-sm"
                             >
                               View Details
                             </Link>
-                            <button
-                              type="button"
-                              onClick={() => handleToggleWishlist(project)}
-                              className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all cursor-pointer ${
-                                isProjectInWishlist(project)
-                                  ? 'bg-[#f12131] border-[#f12131] text-white'
-                                  : 'border-slate-200 text-slate-700 hover:bg-red-50 hover:text-[#f12131]'
-                              }`}
-                              title="Wishlist"
-                            >
-                              <Heart className={`h-4 w-4 ${isProjectInWishlist(project) ? 'fill-white' : ''}`} />
-                            </button>
                           </div>
                         </th>
                       ))}

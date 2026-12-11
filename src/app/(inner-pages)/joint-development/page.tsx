@@ -1,6 +1,15 @@
+import { getSeoMetadata } from '@/lib/seo';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import Navbar from '@/components/layout/Navbar';
 import AssociatePageTemplate from '@/components/templates/AssociatePageTemplate';
+
+export async function generateMetadata() {
+  return getSeoMetadata('/joint-development', {
+    title: 'Joint Development | KPN Promoters',
+    description: 'Unlock prime land potential with transparent joint venture development and assured returns.',
+    keywords: 'joint development chennai, land joint venture, kpn promoters',
+  });
+}
 
 export default function JointDevelopmentPage() {
   return (
@@ -9,13 +18,19 @@ export default function JointDevelopmentPage() {
         <Navbar variant="hero" />
       </div>
       <InnerPageHero
+        breadcrumbAtTop={true}
+        tagline="VALUE MAXIMIZATION"
         title="Joint Development"
-        breadcrumb="Joint Development"
-        description="Join a network of trusted partners bringing innovative solutions to more markets. Let's achieve success together."
-        image="/images/projects/project_4.jpg"
+        subtitle="Unlock Prime Land Potential with Transparent Joint Ventures & Assured Returns"
+        breadcrumb="Home / Partners / Joint Development"
+        description="Unlock the maximum potential of your land with transparent joint ventures, superior construction quality, and maximized returns."
+        image="/images/banners/joint_dev_banner.jpg"
       />
 
-      <AssociatePageTemplate title="Joint Development" />
+      <AssociatePageTemplate
+        title="Joint Development"
+        phone="+91 73580 38425 / +91 73580 38421"
+      />
 
     </>
   );

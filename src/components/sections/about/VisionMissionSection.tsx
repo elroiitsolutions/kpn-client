@@ -7,14 +7,14 @@ import FadeIn from '@/components/animation/FadeIn';
 export default function VisionMissionSection() {
   return (
     <section className="relative bg-gradient-to-b from-white via-slate-50/50 to-white px-6 py-20 sm:py-24 lg:px-10 lg:py-32">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
 
         {/* Section Header */}
-        <FadeIn direction="up" className="mx-auto max-w-3xl text-center">
+        <FadeIn direction="up" className="mx-auto max-w-5xl text-center">
           <RunningPillBadge text="VISION & MISSION" />
 
-          <h2 className="mt-6 text-4xl font-black leading-[1.05] tracking-[-0.03em] text-[#342987] sm:text-5xl lg:text-[54px]">
-            Driven by Vision. <br className="hidden sm:inline" />
+          <h2 className="mt-6 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#29247c] sm:text-4xl lg:text-[44px] xl:text-5xl">
+            Driven by Vision.{' '}
             <span className="text-[#f12131]">Committed to Mission.</span>
           </h2>
 

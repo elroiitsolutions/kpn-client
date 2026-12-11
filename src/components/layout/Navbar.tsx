@@ -9,7 +9,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  Heart,
   Scale,
   Search,
 } from 'lucide-react';
@@ -20,6 +19,37 @@ import SmartSearchModal from '@/components/ui/SmartSearchModal';
 
 interface NavbarProps {
   variant?: 'default' | 'hero';
+}
+
+const heroImagesByRoute: Record<string, string> = {
+  '/about-us': '/images/about/about-bc.jpg',
+  '/blogs': '/images/blog/blog_1.jpg',
+  '/contact-us': '/images/projects/apt_dgm_monica.jpg',
+  '/careers': '/images/core-bc.jpg',
+  '/channel-partners': '/images/banners/channel_partners_banner.jpg',
+  '/compare': '/images/projects/apt_sp2k_serenity.jpg',
+  '/industrial': '/images/banners/industrial_banner.jpg',
+  '/investors': '/images/banners/investors_banner.jpg',
+  '/joint-development': '/images/banners/joint_dev_banner.jpg',
+  '/nri': '/images/banners/nri_services_banner.jpg',
+  '/our-awards': '/images/projects/project_4.jpg',
+  '/our-ventures': '/images/projects/project_5.jpg',
+  '/projects': '/images/projects/apt_royal_oak.jpg',
+  '/why-choose-us': '/images/core-bc.jpg',
+};
+
+function preloadHeroForRoute(href?: string) {
+  if (typeof window === 'undefined' || !href) return;
+
+  const route = href.split('#')[0].replace(/\/$/, '') || '/';
+  const image = heroImagesByRoute[route] ||
+    (route.startsWith('/projects/') ? '/images/projects/project_4.jpg' : undefined);
+
+  if (image) {
+    const preloader = new window.Image();
+    preloader.decoding = 'async';
+    preloader.src = image;
+  }
 }
 
 export default function Navbar({
@@ -36,7 +66,13 @@ export default function Navbar({
       try {
         const dynamicMenu = await getMenu();
         if (isMounted && dynamicMenu && dynamicMenu.length > 0) {
-          setLinks(dynamicMenu);
+          const filteredMenu = dynamicMenu.map((item: any) => ({
+            ...item,
+            children: item.children
+              ? item.children.filter((c: any) => c.href !== '/our-ventures' && c.label !== 'Our Venture')
+              : undefined,
+          }));
+          setLinks(filteredMenu);
         }
       } catch (err) {
         console.warn('Could not load dynamic menu, using static siteData');
@@ -47,7 +83,7 @@ export default function Navbar({
       isMounted = false;
     };
   }, []);
-  const { wishlistIds, compareIds } = useWishlistCompare();
+  const { compareIds } = useWishlistCompare();
 
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -111,7 +147,6 @@ export default function Navbar({
           flex
           min-h-[68px]
           w-full
-          max-w-[1728px]
           items-center
           rounded-[28px]
           bg-white
@@ -149,14 +184,13 @@ export default function Navbar({
             alt="KPN Promoters Logo"
             width={200}
             height={131}
-            className="
-              h-[52px]
-              w-auto
-              object-contain
-              sm:h-[62px]
-              lg:h-[74px]
-            "
-            priority
+          className="
+               h-[60px]
+               w-auto
+               object-contain
+               sm:h-[68px]
+               lg:h-[70px]"
+            loading="eager"
           />
         </Link>
 
@@ -206,13 +240,15 @@ export default function Navbar({
                 >
                   <Link
                     href={link.href ?? '#'}
+                    onMouseEnter={() => preloadHeroForRoute(link.href)}
+                    onFocus={() => preloadHeroForRoute(link.href)}
                     className={`
                       relative
                       flex
                       h-[82px]
                       items-center
                       px-[15px]
-                      text-[15px]
+                      text-[18px]
                       font-bold
                       transition-colors
                       ${
@@ -284,12 +320,14 @@ export default function Navbar({
                               <Link
                                 key={child.label}
                                 href={child.href}
+                                onMouseEnter={() => preloadHeroForRoute(child.href)}
+                                onFocus={() => preloadHeroForRoute(child.href)}
                                 className={`
                                   block
                                   rounded-md
                                   px-4
                                   py-2.5
-                                  text-[14px]
+                                  text-[17px]
                                   font-semibold
                                   transition-colors
                                   ${
@@ -321,13 +359,15 @@ export default function Navbar({
               <Link
                 key={link.label}
                 href={link.href ?? '#'}
+                onMouseEnter={() => preloadHeroForRoute(link.href)}
+                onFocus={() => preloadHeroForRoute(link.href)}
                 className={`
                   relative
                   flex
                   h-[82px]
                   items-center
                   px-[15px]
-                  text-[15px]
+                  text-[18px]
                   font-bold
                   transition-colors
                   ${
@@ -377,7 +417,7 @@ export default function Navbar({
               hidden
               items-center
               gap-2
-              text-sm
+              text-[18px]
               font-bold
               xl:flex
             "
@@ -400,7 +440,7 @@ export default function Navbar({
             </a>
           </div>
 
-          {/* Search, Wishlist & Compare Buttons with Custom Hover Tooltips */}
+          {/* Search & Compare Buttons with Custom Hover Tooltips */}
           <div className="flex items-center gap-3">
             {/* Search Icon */}
             <div className="relative group">
@@ -419,29 +459,12 @@ export default function Navbar({
               </div>
             </div>
 
-            {/* Wishlist Icon */}
-            <div className="relative group">
-              <Link
-                href="/wishlist"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition duration-200 hover:bg-red-50 hover:text-[#f12131] hover:scale-105 active:scale-95"
-              >
-                <Heart className="h-5 w-5" />
-                {wishlistIds.length > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#f12131] text-[10px] font-bold text-white shadow-sm">
-                    {wishlistIds.length}
-                  </span>
-                )}
-              </Link>
-              <div className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:translate-y-1 z-50 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-xl">
-                Wishlist
-                <div className="absolute -top-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-b-slate-900" />
-              </div>
-            </div>
-
             {/* Compare Icon */}
             <div className="relative group">
               <Link
                 href="/compare"
+                onMouseEnter={() => preloadHeroForRoute('/compare')}
+                onFocus={() => preloadHeroForRoute('/compare')}
                 className="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition duration-200 hover:bg-red-50 hover:text-[#f12131] hover:scale-105 active:scale-95"
               >
                 <Scale className="h-5 w-5" />
@@ -460,6 +483,8 @@ export default function Navbar({
 
           <Link
             href="/contact-us"
+            onMouseEnter={() => preloadHeroForRoute('/contact-us')}
+            onFocus={() => preloadHeroForRoute('/contact-us')}
             className="
               flex
               h-[52px]
@@ -468,7 +493,7 @@ export default function Navbar({
               rounded-full
               bg-[#f12131]
               px-7
-              text-[14px]
+              text-[16px]
               font-bold
               text-white
               shadow-md
@@ -512,6 +537,8 @@ export default function Navbar({
           <Link
             href="/contact-us"
             onClick={closeMobileMenu}
+            onMouseEnter={() => preloadHeroForRoute('/contact-us')}
+            onFocus={() => preloadHeroForRoute('/contact-us')}
             className="
               hidden
               rounded-full
@@ -709,6 +736,8 @@ export default function Navbar({
                                       href={
                                         child.href
                                       }
+                                      onMouseEnter={() => preloadHeroForRoute(child.href)}
+                                      onFocus={() => preloadHeroForRoute(child.href)}
                                       onClick={
                                         closeMobileMenu
                                       }
@@ -751,6 +780,8 @@ export default function Navbar({
                       key={link.label}
                       href={link.href ?? '#'}
                       onClick={closeMobileMenu}
+                      onMouseEnter={() => preloadHeroForRoute(link.href)}
+                      onFocus={() => preloadHeroForRoute(link.href)}
                       className={`
                         relative
                         border-b
@@ -788,29 +819,15 @@ export default function Navbar({
               </nav>
 
 
-              {/* MOBILE WISHLIST & COMPARE */}
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-gray-100 pt-3">
-                <Link
-                  href="/wishlist"
-                  onClick={closeMobileMenu}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-slate-50 py-2.5 text-xs font-bold text-slate-700 hover:bg-red-50 hover:text-[#f12131] transition-colors"
-                >
-                  <Heart className="h-4 w-4 text-[#f12131]" />
-                  <span>Wishlist</span>
-                  {wishlistIds.length > 0 && (
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#f12131] text-[10px] font-black text-white">
-                      {wishlistIds.length}
-                    </span>
-                  )}
-                </Link>
-
+              {/* MOBILE COMPARE */}
+              <div className="mt-2 border-t border-gray-100 pt-3">
                 <Link
                   href="/compare"
                   onClick={closeMobileMenu}
                   className="flex items-center justify-center gap-2 rounded-xl bg-slate-50 py-2.5 text-xs font-bold text-slate-700 hover:bg-red-50 hover:text-[#f12131] transition-colors"
                 >
                   <Scale className="h-4 w-4 text-[#29247c]" />
-                  <span>Compare</span>
+                  <span>Compare Properties</span>
                   {compareIds.length > 0 && (
                     <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#29247c] text-[10px] font-black text-white">
                       {compareIds.length}
