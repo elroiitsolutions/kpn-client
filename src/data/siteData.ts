@@ -1,3 +1,5 @@
+import { getBackendMediaUrl } from '@/lib/mediaUrl';
+
 export const navigationLinks = [
   { label: 'Home', href: '/' },
   {
@@ -16,9 +18,9 @@ export const navigationLinks = [
     label: 'Associate',
     children: [
       { label: 'Investors', href: '/investors' },
-      { label: 'Our Venture', href: '/our-ventures' },
-      {label: 'Joint Development', href: '/joint-development'},
-      {label: 'Industrial', href: '/industrial'},
+      // { label: 'Our Venture', href: '/our-ventures' },
+      { label: 'Joint Development', href: '/joint-development' },
+      { label: 'Industrial', href: '/industrial' },
       { label: 'NRI Services', href: '/nri' },
       { label: 'Channel Partners', href: '/channel-partners' },
     ],
@@ -35,28 +37,24 @@ export const servicesData = [
     title: 'Builders',
     description: 'We bring architectural visions to life through top-tier construction services. From residential homes to commercial complexes, our experienced team ensures every project is built with precision, high-quality materials, and a commitment to safety and timely delivery.',
     image: '/images/services/service1.jpg',
-    href: '/projects',
   },
   {
     id: '02',
     title: 'Developers',
     description: 'Transforming raw potential into reality, we manage real estate projects from initial land acquisition and planning to final handover. Our development services focus on creating sustainable, well-planned communities and commercial spaces that deliver long-term value.',
     image: '/images/services/service2.jpg',
-    href: '/projects',
   },
   {
     id: '03',
     title: 'Interiors & Infrastructures',
     description: 'We bridge the gap between foundational strength and aesthetic appeal. Our infrastructure team builds the robust frameworks that support modern facilities, while our interior design experts craft highly functional, visually stunning indoor spaces tailored to your lifestyle or business needs.',
     image: '/images/services/service3.jpg',
-    href: '/projects',
   },
   {
     id: '04',
     title: 'Import & Export',
     description: 'Expanding our reach across borders, we facilitate the seamless global trade of premium goods and materials. Whether we are sourcing specialized, high-quality construction materials from international markets or exporting local products, our robust supply chain ensures efficiency and reliability.',
     image: '/images/services/service4.jpg',
-    href: '/investors',
   },
 ];
 export const featuresData = [
@@ -64,25 +62,25 @@ export const featuresData = [
     num: '01',
     title: 'Modern, eco-friendly homes',
     description: 'Our goal is zero incidents and our lost time frequency rate is industry leading.',
-    image: '/images/diffrent/img1.png',
+    image: '/images/diffrent/img1.jpeg',
   },
   {
     num: '02',
     title: 'Client-centered approach',
     description: 'We work with both investors and developers to create landmarks that make an impact.',
-    image: '/images/diffrent/img2.png',
+    image: '/images/diffrent/img2.jpeg',
   },
   {
     num: '03',
     title: 'Community-focused living',
     description: 'Our multi-skilled team provides innovative, forward-thinking solutions.',
-    image: '/images/diffrent/img3.png',
+    image: '/images/diffrent/img3.jpeg',
   },
   {
     num: '04',
     title: 'Sustainable architecture',
     description: 'We maintain this by ensuring transparency and professional conduct in every aspect.',
-    image: '/images/diffrent/img4.png',
+    image: '/images/diffrent/img4.jpg',
   },
 ];
 
@@ -98,6 +96,7 @@ export interface ProjectItem {
   image: string;
   address?: string;
   description?: string;
+  projectArea?: string;
   plotSizes?: string;
   proximityDetails?: string[];
   locationAdvantages?: {
@@ -148,7 +147,7 @@ const rawProjectsData: ProjectItem[] = [
     status: 'Ongoing',
     budget: '₹ 30L Onwards',
     image: '/images/projects/apt_dgm_monica.jpg',
-    brochureUrl: '/brouchure/DGM Monika Brouchure (4).pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/DGM Monika Brouchure (4).pdf'),
     description: 'DGM Monica Residency offers premium 1 & 2 BHK ready-to-move apartment residences in Guduvanchery. Built with RCC framed structure, 100% Vaastu compliance, smart lifts, power backup, CCTV security, and premium specifications including Vitrified tile flooring, Teak wood doors, and UPVC sliding windows.',
     highlights: [
       '1 & 2 BHK Ready-to-Move Apartments (639 - 996 Sq.Ft.)',
@@ -200,62 +199,6 @@ const rawProjectsData: ProjectItem[] = [
   },
   {
     id: '03',
-    name: 'SP2K Serenity Skyline',
-    slug: 'sp2k-serenity-skyline',
-    location: 'Urapakkam, Chennai',
-    address: 'Karanai Puducherry Main Road, Urapakkam, Chennai',
-    bhk: '1 & 2 BHK',
-    type: 'Apartments',
-    status: 'Upcoming',
-    budget: '₹ 38L Onwards',
-    image: '/images/projects/apt_sp2k_serenity.jpg',
-    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
-  },
-  {
-    id: '04',
-    name: 'Royal Oak',
-    slug: 'royal-oak',
-    location: 'Urapakkam, Chennai',
-    address: 'Opp. Railway Station, Urapakkam, Chennai',
-    bhk: '2 BHK',
-    type: 'Apartments',
-    status: 'Ongoing',
-    budget: '₹ 48L Onwards',
-    image: '/images/projects/apt_royal_oak.jpg',
-    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
-  },
-  {
-    id: '05',
-    name: 'KPN Vijayalakshmi',
-    slug: 'kpn-vijayalakshmi',
-    location: 'Urapakkam, Chennai',
-    address: 'Near Kilambakkam Bus Terminus, Urapakkam, Chennai',
-    bhk: '2 BHK',
-    type: 'Apartments',
-    status: 'Ongoing',
-    budget: '₹ 54L Onwards',
-    image: '/images/projects/apt_vijayalakshmi.jpg',
-    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
-  },
-  {
-    id: '06',
-    name: 'KPN Enclave',
-    slug: 'kpn-enclave',
-    location: 'Urapakkam, Chennai',
-    address: 'Adhanur Main Road, Urapakkam, Chennai',
-    bhk: '2 BHK',
-    type: 'Apartments',
-    status: 'Ongoing',
-    budget: '₹ 45L Onwards',
-    image: '/images/projects/apt_kpn_enclave.jpg',
-    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
-  },
-
-  // -------------------------------------------------------------
-  // 8 OFFICIAL PLOTS FROM KPN PROMOTERS
-  // -------------------------------------------------------------
-  {
-    id: '07',
     name: 'KPN Marvel Township',
     slug: 'kpn-marvel-township',
     location: 'Urapakkam, Chennai',
@@ -266,7 +209,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 2799/Sq.Ft',
     image: '/images/projects/plot_marvel.jpg',
     plotSizes: '458 - 2171 Sq.Ft.',
-    brochureUrl: '/brouchure/Marvel Township Broucher.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/Marvel Township Broucher.pdf'),
     description: 'KPN Marvel Township offers premium residential township and villa plots across Phase I, Phase II & Phase III in Urapakkam, situated just 10 minutes from GST Road and 5 km from Kilambakkam Bus Terminus. Designed for seamless lifestyle living with black top roads, LED street lights, mini theatre, parks, yoga zone, walking tracks, and children play area.',
     highlights: [
       'Township & Villa Plots Promising A Seamless Lifestyle Experience',
@@ -321,6 +264,62 @@ const rawProjectsData: ProjectItem[] = [
     streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
   },
   {
+    id: '04',
+    name: 'Royal Oak',
+    slug: 'royal-oak',
+    location: 'Urapakkam, Chennai',
+    address: 'Opp. Railway Station, Urapakkam, Chennai',
+    bhk: '2 BHK',
+    type: 'Apartments',
+    status: 'Ongoing',
+    budget: '₹ 48L Onwards',
+    image: '/images/projects/apt_royal_oak.jpg',
+    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
+  },
+  {
+    id: '05',
+    name: 'KPN Vijayalakshmi',
+    slug: 'kpn-vijayalakshmi',
+    location: 'Urapakkam, Chennai',
+    address: 'Near Kilambakkam Bus Terminus, Urapakkam, Chennai',
+    bhk: '2 BHK',
+    type: 'Apartments',
+    status: 'Ongoing',
+    budget: '₹ 54L Onwards',
+    image: '/images/projects/apt_vijayalakshmi.jpg',
+    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
+  },
+  {
+    id: '06',
+    name: 'KPN Enclave',
+    slug: 'kpn-enclave',
+    location: 'Urapakkam, Chennai',
+    address: 'Adhanur Main Road, Urapakkam, Chennai',
+    bhk: '2 BHK',
+    type: 'Apartments',
+    status: 'Ongoing',
+    budget: '₹ 45L Onwards',
+    image: '/images/projects/apt_kpn_enclave.jpg',
+    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
+  },
+
+  // -------------------------------------------------------------
+  // 8 OFFICIAL PLOTS FROM KPN PROMOTERS
+  // -------------------------------------------------------------
+  {
+    id: '07',
+    name: 'SP2K Serenity Skyline',
+    slug: 'sp2k-serenity-skyline',
+    location: 'Urapakkam, Chennai',
+    address: 'Karanai Puducherry Main Road, Urapakkam, Chennai',
+    bhk: '1 & 2 BHK',
+    type: 'Apartments',
+    status: 'Upcoming',
+    budget: '₹ 38L Onwards',
+    image: '/images/projects/apt_sp2k_serenity.jpg',
+    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
+  },
+  {
     id: '08',
     name: 'Sri Bhavai Amman Nagar II',
     slug: 'sri-bhavai-amman-nagar-ii',
@@ -345,7 +344,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 3299/Sq.Ft',
     image: '/images/projects/plot_sri_ranga_nagar.png',
     plotSizes: '447 - 1536 Sq.Ft.',
-    brochureUrl: '/brouchure/SriRangaNagar-4-Page.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/SriRangaNagar-4-Page.pdf'),
     description: 'Sri Ranga Nagar by Ranga Realty & KPN Promoters features 71 premium residential plots in Nenmeli, Chengalpattu with sizes ranging from 447 to 1536 Sq.Ft. Perfectly planned with 30 ft and 23 ft wide black top roads, LED street lighting, storm water drainage, 24/7 security, gated community infrastructure, and 100% Vaastu compliance near key educational institutions, hospitals, and transit points.',
     highlights: [
       'Gated Community Residential Plots with 24/7 Security & CCTV',
@@ -423,7 +422,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 4500/Sq.Ft',
     image: '/images/projects/plot_avp_kanagam_avenue.jpg',
     plotSizes: '1000 - 1733 Sq.Ft.',
-    brochureUrl: '/brouchure/AVP Kanagam Avenue Brouchure (1) (1).pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/AVP Kanagam Avenue Brouchure (1).pdf'),
     description: 'AVP Kanagam Avenue features premium CMDA & RERA approved residential plots strategically positioned along GST Road in Guduvanchery. Offering exceptional value appreciation, close proximity to Kilambakkam Bus Terminus, Chennai Metro Phase 2 extension, and elevated corridors.',
     highlights: [
       '5 Minutes Drive off GST Road',
@@ -485,7 +484,7 @@ const rawProjectsData: ProjectItem[] = [
     budget: '₹ 3500/Sq.Ft',
     image: '/images/projects/plot_avp_kanagam_nagar.jpg',
     plotSizes: '714 - 2106 Sq.Ft.',
-    brochureUrl: '/brouchure/AVP Kanagam Nagar - 4 Side.pdf',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/AVP Kanagam Nagar - 4 Side.pdf'),
     description: 'AVP Kanagam Nagar offers premium DTCP & RERA approved residential layout plots (Approval No: 213/2025, 10/2026; TNRERA/35/LO/4519/2025) located in Kalivanthapattu, Guduvanchery, just 15 minutes from GST Road. Spanning Phase I & Phase II, this project provides ideal plot extents ranging from 714 to 2106 Sq.Ft., surrounded by top educational institutions, transport hubs, and rapid commercial corridors.',
     highlights: [
       'DTCP & RERA Approved Layout (TNRERA/35/LO/4519/2025)',
@@ -649,6 +648,28 @@ const rawProjectsData: ProjectItem[] = [
     status: 'Ongoing',
     budget: '₹ 3899/Sq.Ft',
     image: '/images/projectimg/KPN-SRI-BHAVANI-AMMAN-NAGAR.jpg',
+    streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
+  },
+  {
+    id: '22',
+    name: 'KPN Blue Meadows',
+    slug: 'kpn-blue-meadows',
+    location: 'Guduvanchery, Chennai',
+    address: 'Pandur, Guduvanchery, Chennai',
+    bhk: 'Plots (770 - 1545 Sq.Ft.)',
+    type: 'Plots',
+    status: 'Ongoing',
+    budget: '₹ 2999/Sq.Ft',
+    image: '/images/projects/plot_marvel.jpg',
+    plotSizes: '770 - 1,545 Sq.Ft.',
+    brochureUrl: getBackendMediaUrl('/uploads/media/brochures/KPN Blue Meadows - Brochure.pdf'),
+    description: 'KPN Blue Meadows is a premium CMDA & RERA approved residential plotted township in Pandur, Guduvanchery. Offering clear title deeds, 24x7 security, blacktop roads, streetlights, and strategic access to GST Road and Kilambakkam Bus Terminus.',
+    highlights: [
+      'CMDA & RERA Approved Residential Township',
+      'Sizes ranging from 770 to 1,545 Sq.Ft.*',
+      'Just 10 Mins from GST Road & Guduvanchery Railway Station',
+      'Gated Community with Avenue Trees and 24x7 Security',
+    ],
     streetViewUrl: 'https://www.google.com/maps/embed?pb=!4v1680000000000!6m8!1m7!1sCAoSLEFGMVFpcE1mX1h3Q1pfcG5oQ09oV2RjSGFxTXlhZFl0b2pfaEZfN0p4WGZZ!2m2!1d12.8571477!2d80.0631628!3f120!4f0!5f0.7820865974627469',
   },
 ];
@@ -874,22 +895,30 @@ export const teamData = [
   {
     name: 'Mr. V.Kanniyappan',
     role: 'Founder & Managing Director',
+    tag: 'Founder & Leadership',
     image: '/team/sir1.jpeg',
+    bio: 'Visionary founder guiding KPN Promoters with over 20+ years of excellence, delivering trusted residential developments and landmarks across Chennai.',
   },
   {
     name: 'Ms.Krishma',
     role: 'Chief Executive Officer',
+    tag: 'Executive Leadership',
     image: '/team/madam.jpeg',
+    bio: 'Spearheading strategic growth, client-centric development, and modern living communities across Chennai’s prime growth corridors.',
   },
   {
     name: 'Mr.Amarnath',
     role: 'Director',
-    image: '/team/amarnath.jpg',
+    tag: 'Business & Operations',
+    image: '/team/amarnath.jpeg',
+    bio: 'Directing operational execution, key partnerships, and project governance to ensure superior construction quality and timely handovers.',
   },
   {
     name: 'Leslie Alexander',
     role: 'Development Manager',
+    tag: 'Project Management',
     image: '/images/team/team-4.jpg',
+    bio: 'Managing on-site construction timelines, planning approvals, and engineering coordination.',
   },
 ];
 export const testimonialsData = [

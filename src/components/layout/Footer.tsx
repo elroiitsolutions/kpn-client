@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 import FadeIn from '../animation/FadeIn';
 import StaggerContainer from '../animation/StaggerContainer';
 import StaggerItem from '../animation/StaggerItem';
@@ -10,6 +12,7 @@ import { getFooter } from '@/lib/cmsClient';
 const DEFAULT_FOOTER = {
   phone: '+91 7338834233',
   email: 'kpnsalesteam@gmail.com',
+  address: 'No. 48, Karanai Puducherry Rd, Senthil Nagar, Urapakkam, Chennai - 603 210.',
   companyDescription: 'KPN Promoters has earned the trust of over 10,000 satisfied families across Chennai and Tamil Nadu.',
   copyright: '© 2026 KPN Promoters. All Rights Reserved.',
   socialLinks: {
@@ -48,6 +51,7 @@ export default function Footer() {
           setData({
             phone: cmsData.phone || DEFAULT_FOOTER.phone,
             email: cmsData.email || DEFAULT_FOOTER.email,
+            address: cmsData.address || DEFAULT_FOOTER.address,
             companyDescription: cmsData.companyDescription || DEFAULT_FOOTER.companyDescription,
             copyright: cmsData.copyright || DEFAULT_FOOTER.copyright,
             socialLinks: {
@@ -73,12 +77,12 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="relative z-0 -mt-16 bg-neutral-950 text-white pt-28 pb-12">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
+    <footer className="relative z-0 -mt-16 bg-neutral-950 text-white pt-24 pb-12">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         {/* Main Columns */}
         <StaggerContainer
           staggerDelay={0.1}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-8"
         >
           {/* Brand & Sales Contact */}
           <StaggerItem className="space-y-4">
@@ -98,6 +102,14 @@ export default function Footer() {
                 {data.email}
               </a>
             </div>
+
+            {/* Corporate Head Office Address */}
+            {data.address && (
+              <div className="pt-2 text-sm text-slate-300 leading-relaxed max-w-sm flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-[#f12131] shrink-0 mt-1" />
+                <span className="font-medium text-slate-300 leading-normal">{data.address}</span>
+              </div>
+            )}
 
             <div className="flex items-center gap-3 text-xs font-semibold text-slate-400 pt-6">
               {data.socialLinks?.facebook && (
@@ -157,16 +169,24 @@ export default function Footer() {
           </StaggerItem>
         </StaggerContainer>
 
-        {/* Bottom Bar: Centered Logo and Centered Copyright */}
+        {/* Bottom Bar: Centered Logo moved slightly up & Centered Copyright */}
         <FadeIn delay={0.2} direction="up">
-          <div className="pt-12 flex flex-col items-center justify-center gap-6">
-            <Link href="/" className="flex items-center justify-center transition-transform duration-300 hover:scale-105">
-              <img
+          <div className="pt-2 flex flex-col items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll to top of page"
+              className="flex items-center justify-center transition-transform duration-300 hover:scale-105 bg-white rounded-xl p-3 cursor-pointer shadow-md"
+            >
+              <Image
                 src="/images/newlogoo.jpeg"
                 alt="KPN Promoters"
-                className="h-[80px] sm:h-[96px] lg:h-[105px] w-auto object-contain"
+                width={200}
+                height={131}
+                style={{ width: 'auto' }}
+                className="h-[50px] sm:h-[60px] lg:h-[70px] w-auto object-contain"
               />
-            </Link>
+            </button>
             <p className="text-sm font-bold text-white text-center">
               {data.copyright}
             </p>

@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 interface RunningPillBadgeProps {
   /** The text to display in the ticker badge (e.g. "WHO WE ARE") */
   text: string;
-  /** Separator between repeated items (default: "-") */
+  /** Separator between repeated items (default: "•") */
   separator?: string;
   /** Animation speed / duration in seconds per full cycle (default: 8) */
   speed?: number;
@@ -17,8 +17,8 @@ interface RunningPillBadgeProps {
 
 export default function RunningPillBadge({
   text,
-  separator = '-',
-  speed = 8,
+  separator = '•',
+  speed,
   variant = 'light',
   className = '',
 }: RunningPillBadgeProps) {
@@ -26,6 +26,10 @@ export default function RunningPillBadge({
   const items = [text, text, text];
 
   const isDark = variant === 'dark';
+
+  // Automatically normalize the scroll speed so longer phrases don't scroll too fast
+  // Standard speed: ~14 characters completes in ~8s. Longer phrases scale duration proportionally.
+  const animationDuration = speed ?? Math.max(8, Math.round((text.length / 14) * 8 * 10) / 10);
 
   const renderItemSet = () => (
     <div className="flex items-center gap-3 pr-3 shrink-0">
@@ -39,43 +43,69 @@ export default function RunningPillBadge({
   );
 
   return (
-    <div
-      className={`
-        inline-flex
-        items-center
-        overflow-hidden
-        rounded-full
-        border
-        border-[#f12131]/80
-        h-[34px]
-        w-[180px]
-        px-3
-        shadow-xs
-        text-xs
-        font-semibold
-        uppercase
-        tracking-wider
-        select-none
-        relative
-        ${isDark ? 'bg-black text-white' : 'bg-white text-slate-800'}
-        ${className}
-      `}>
-      <motion.div
-        className="flex w-max items-center"
-        animate={{
-          x: ['0%', '-50%'],
-        }}
-        transition={{
-          duration: speed,
-          ease: 'linear',
-          repeat: Infinity,
-          repeatType: 'loop',
-        }}
+    <>
+      {/* Mobile: Static centered pill (no horizontal scroll) */}
+      <div
+        className={`
+          inline-flex sm:hidden
+          items-center justify-center text-center
+          rounded-full
+          border
+          border-[#f12131]/80
+          min-h-[34px]
+          px-4 py-1
+          shadow-xs
+          text-[11px]
+          font-semibold
+          uppercase
+          tracking-wider
+          select-none
+          max-w-full
+          ${isDark ? 'bg-black text-white' : 'bg-white text-slate-800'}
+        `}
       >
-        {renderItemSet()}
-        {renderItemSet()}
-      </motion.div>
-    </div>
+        <span className="leading-snug">{text}</span>
+      </div>
+
+      {/* Desktop: Smooth continuous running pill */}
+      <div
+        className={`
+          hidden sm:inline-flex
+          items-center
+          overflow-hidden
+          rounded-full
+          border
+          border-[#f12131]/80
+          h-[34px]
+          px-3.5
+          shadow-xs
+          text-xs
+          font-semibold
+          uppercase
+          tracking-wider
+          select-none
+          relative
+          ${isDark ? 'bg-black text-white' : 'bg-white text-slate-800'}
+          ${className || 'w-[180px]'}
+        `}
+      >
+        <motion.div
+          className="flex w-max items-center"
+          animate={{
+            x: ['0%', '-50%'],
+          }}
+          transition={{
+            duration: animationDuration,
+            ease: 'linear',
+            repeat: Infinity,
+            repeatType: 'loop',
+          }}
+        >
+          {renderItemSet()}
+          {renderItemSet()}
+        </motion.div>
+      </div>
+    </>
   );
 }
 

@@ -19,7 +19,23 @@ export interface TestimonialItem {
   rating?: number;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+export const getCmsApiBaseUrl = (): string => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '');
+  }
+  if (typeof window !== 'undefined') {
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (!isLocal) {
+      return 'https://kpnbackend.elroiitsolutions.com/api';
+    }
+  }
+  if (process.env.NODE_ENV === 'production') {
+    return 'https://kpnbackend.elroiitsolutions.com/api';
+  }
+  return 'http://localhost:5000/api';
+};
+
+const API_BASE_URL = getCmsApiBaseUrl();
 
 /**
  * Fetch all published projects from MongoDB backend API with fallback to local siteData
@@ -247,7 +263,8 @@ export async function getAwards(): Promise<AwardItem[]> {
  */
 export async function getTestimonials(): Promise<TestimonialItem[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/testimonials`, {
+    const baseUrl = getCmsApiBaseUrl();
+    const res = await fetch(`${baseUrl}/testimonials`, {
       cache: 'no-store',
       signal: AbortSignal.timeout(4000),
     });
@@ -263,6 +280,7 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
           avatar: t.avatar,
           quote: t.quote,
           rating: Number(t.rating) || 5,
+          status: t.status,
         }));
       }
     }
@@ -270,7 +288,7 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
     console.warn('[cmsClient] Failed to fetch testimonials from backend, using fallback');
   }
 
-  return testimonialsData;
+  return [];
 }
 
 /**
@@ -301,10 +319,32 @@ export async function submitEnquiry(enquiryData: {
 /**
  * Fetch dynamic header navigation menu from backend CMS
  */
+let menuMemoryCache: { items: any[]; expiresAt: number } | null = null;
+const MENU_CACHE_TTL_MS = 5 * 60 * 1000;
+
 export async function getMenu(): Promise<any[]> {
+  if (menuMemoryCache && menuMemoryCache.expiresAt > Date.now()) {
+    return menuMemoryCache.items;
+  }
+
+  if (typeof window !== 'undefined') {
+    try {
+      const cached = window.sessionStorage.getItem('kpn-navigation-menu');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.expiresAt > Date.now() && Array.isArray(parsed.items)) {
+          menuMemoryCache = parsed;
+          return parsed.items;
+        }
+      }
+    } catch {
+      // Ignore unavailable or corrupted browser storage.
+    }
+  }
+
   try {
     const res = await fetch(`${API_BASE_URL}/cms/menu`, {
-      cache: 'no-store',
+      cache: 'default',
       signal: AbortSignal.timeout(3000),
     });
 
@@ -312,7 +352,7 @@ export async function getMenu(): Promise<any[]> {
       const data = await res.json();
       if (data.success && Array.isArray(data.data?.items) && data.data.items.length > 0) {
         // Filter only visible items (isEnabled !== false) and sort by order
-        return data.data.items
+        const items = data.data.items
           .filter((item: any) => item.isEnabled !== false)
           .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
           .map((item: any) => ({
@@ -321,6 +361,19 @@ export async function getMenu(): Promise<any[]> {
               .filter((c: any) => c.isEnabled !== false)
               .sort((a: any, b: any) => (a.order || 0) - (b.order || 0)),
           }));
+
+        menuMemoryCache = { items, expiresAt: Date.now() + MENU_CACHE_TTL_MS };
+        if (typeof window !== 'undefined') {
+          try {
+            window.sessionStorage.setItem(
+              'kpn-navigation-menu',
+              JSON.stringify(menuMemoryCache),
+            );
+          } catch {
+            // Ignore unavailable browser storage.
+          }
+        }
+        return items;
       }
     }
   } catch (err) {
@@ -466,7 +519,7 @@ export const fallbackCelebrations: CelebrationItem[] = [
  */
 export async function getCelebrations(category?: string): Promise<CelebrationItem[]> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    const baseUrl = getCmsApiBaseUrl();
     const query = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
     const res = await fetch(`${baseUrl}/celebrations${query}`, {
       cache: 'no-store',
@@ -486,6 +539,122 @@ export async function getCelebrations(category?: string): Promise<CelebrationIte
     return fallbackCelebrations.filter((c) => c.category === category);
   }
   return fallbackCelebrations;
+}
+
+export interface VideoItemCMS {
+  id: string;
+  _id?: string;
+  title: string;
+  projectId?: string;
+  project?: string;
+  projectName?: string;
+  videoUrl: string;
+  videoType?: 'YouTube' | 'Vimeo' | 'Cloudinary' | 'External';
+  thumbnailUrl?: string;
+  description?: string;
+  order?: number;
+  status?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/**
+ * Fetch all published videos from backend API
+ */
+export async function getVideos(): Promise<VideoItemCMS[]> {
+  try {
+    const baseUrl = getCmsApiBaseUrl();
+    const res = await fetch(`${baseUrl}/videos`, {
+      cache: 'no-store',
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && Array.isArray(data.data)) {
+        return data.data;
+      }
+    }
+  } catch (err) {
+    console.warn('[cmsClient] Failed to fetch videos:', err);
+  }
+  return [];
+}
+
+export { getBackendMediaUrl } from './mediaUrl';
+
+export interface CareerItem {
+  id: string;
+  _id?: string;
+  title: string;
+  type: string;
+  location: string;
+  timing: string;
+  summary: string;
+  description: string;
+  responsibilities: string[];
+  requirements: string[];
+  outroText?: string;
+  order?: number;
+  status?: 'Draft' | 'Published';
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export async function getCareers(): Promise<CareerItem[]> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const res = await fetch(`${apiBase}/careers`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && Array.isArray(data.data)) {
+        return data.data;
+      }
+    }
+  } catch (err) {
+    console.warn('[cmsClient] Failed to fetch careers:', err);
+  }
+  return [];
+}
+
+export async function getCareerById(id: string): Promise<CareerItem | null> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const res = await fetch(`${apiBase}/careers/${encodeURIComponent(id)}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.data) {
+        return data.data;
+      }
+    }
+  } catch (err) {
+    console.warn('[cmsClient] Failed to fetch career by id:', err);
+  }
+  return null;
+}
+
+export async function uploadCareerResume(
+  file: File
+): Promise<{ success: boolean; url?: string; message?: string }> {
+  try {
+    const apiBase = getCmsApiBaseUrl();
+    const formData = new FormData();
+    formData.append('file', file);
+    const res = await fetch(`${apiBase}/careers/apply-upload`, {
+      method: 'POST',
+      body: formData,
+    });
+    const data = await res.json();
+    if (res.ok && data.success && data.url) {
+      const fullUrl = data.url.startsWith('/uploads/')
+        ? `${apiBase.replace(/\/api$/, '')}${data.url}`
+        : data.url;
+      return { success: true, url: fullUrl };
+    }
+    return { success: false, message: data.message || 'Resume upload failed.' };
+  } catch (err) {
+    console.warn('[cmsClient] Resume upload error:', err);
+    return { success: false, message: 'Network error while uploading resume.' };
+  }
 }
 
 

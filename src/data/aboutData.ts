@@ -1,37 +1,43 @@
 export const timelineData = [
   {
     year: '2004',
-    image: '/images/features/b1.png',
+    image: '/images/features/t1.png',
     description:
-      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusam doloremque laudtium, totam rem aperiam, eaque ipsa.',
+      'Our journey started as an individual venture.',
   },
 
   {
-    year: '2006',
-    image: '/images/features/b2.png',
+    year: '2010',
+    image: '/images/features/t2.png',
     description:
-      'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusam doloremque laudtium, totam rem aperiam, eaque ipsa.',
+      'The company rebranded as "KPN Promoters".',
   },
 
   {
-    year: '2007',
-    image: '/images/features/b3.png',
+    year: '2014',
+    image: '/images/features/t3.png',
     description:
-      'Natus error sit voluptatem accusantium doloremque laudtium.',
+      'We officially registered as KPN Promoters Pvt. Ltd.',
   },
 
   {
-    year: '2013',
-    image: '/images/features/b4.png',
+    year: '2018',
+    image: '/images/features/t4.png',
     description:
-      'Quae ab illoentore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+      ' We established our Head Office in Urapakkam.',
   },
 
   {
-    year: '2024',
-    image: '/images/features/b1.png',
+    year: '2023',
+    image: '/images/features/t5.png',
     description:
-      'Soloremque laudtium, totam rem aperiam, eaque ipsa quae ab illoentore veritatis.',
+      'Established a branch office in Bangalore.',
+  },
+  {
+    year: '2026',
+    image: '/images/features/t6.png',
+    description:
+      'KPN Promoters Pvt Ltd - Trusted by 20 Years! (15+ Active Project | 2500+ Happy Customers 120+ Completed projects | Excellence in Realestate).',
   },
 ];
 export const learnMoreCards = [

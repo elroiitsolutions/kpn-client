@@ -1,29 +1,44 @@
-import PortalZoomHero from '@/components/sections/PortalZoomHero';
+import { getSeoMetadata } from '@/lib/seo';
+import FullScreenVideoEntry from '@/components/sections/FullScreenVideoEntry';
 import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import FeaturesSection from '@/components/sections/FeaturesSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import TeamSection from '@/components/sections/TeamSection';
-import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import AwardsSection from '@/components/sections/AwardsSection';
+import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import BankingPartnersSection from '@/components/sections/BankingPartnersSection';
 import BlogSection from '@/components/sections/BlogSection';
 import ContactFormSection from '@/components/sections/ContactFormSection';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 
+export async function generateMetadata() {
+  return getSeoMetadata('/', {
+    title: 'KPN Promoters - Real Estate Developers in Chennai',
+    description: 'Landmark real estate projects that deliver lasting value to investors and communities.',
+    keywords: 'KPN Promoters, plots in chennai, dtcp approved plots, real estate developers chennai',
+  });
+}
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-white text-slate-800 antialiased selection:bg-red-500 selection:text-white">
-      <PortalZoomHero />
+      <FullScreenVideoEntry />
       <HeroSection />
       <AboutSection />
-      <ServicesSection />
-      <FeaturesSection />
       <ProjectsSection />
-      <TeamSection />
+      <ServicesSection />
+      {/* 4. Testimonials Section: Google reviews scrolling text + 1 video testimonial */}
       <TestimonialsSection />
+      {/* 5. Our Leadership: Immediately after Testimonials */}
+      <TeamSection />
+      {/* 6. Awards & Recognition: After Our Leadership */}
       <AwardsSection />
+      {/* 7. Banking Partners: Standalone section after Awards */}
+      <BankingPartnersSection />
+      {/* 8. Blog Section: Latest blogs after Banking Partners */}
       <BlogSection />
       <ContactFormSection />
       <Footer />
