@@ -3,7 +3,7 @@ const backendBaseUrl = (
   process.env.NEXT_PUBLIC_API_URL
     ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, '')
     : (process.env.NODE_ENV === 'production'
-        ? 'https://kpnbackend.elroiitsolutions.com'
+        ? 'https://kpn-gcp.elroiitsolutions.com'
         : 'http://localhost:5000')
 );
 

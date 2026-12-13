@@ -7,11 +7,11 @@ export const getApiBaseUrl = (): string => {
   if (typeof window !== 'undefined') {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if (!isLocal) {
-      return 'https://kpnbackend.elroiitsolutions.com/api';
+      return 'https://kpn-gcp.elroiitsolutions.com/api';
     }
   }
   if (process.env.NODE_ENV === 'production') {
-    return 'https://kpnbackend.elroiitsolutions.com/api';
+    return 'https://kpn-gcp.elroiitsolutions.com/api';
   }
   return 'http://localhost:5000/api';
 };

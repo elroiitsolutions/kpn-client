@@ -8,6 +8,8 @@ import Navbar from '@/components/layout/Navbar';
 import InnerPageHero from '@/components/sections/InnerPageHero';
 import { projectsData } from '@/data/siteData';
 import { getProjectBySlug, getProjects, getProjectUnits, submitEnquiry } from '@/lib/cmsClient';
+import { resolveBrochureUrl } from '@/lib/mediaUrl';
+import { resolveMapEmbedUrl, resolveDirectionsUrl } from '@/lib/mapUtils';
 import { isUnoptimizedSrc } from '@/lib/imageUtils';
 import RunningPillBadge from '@/components/ui/RunningPillBadge';
 import FadeIn from '@/components/animation/FadeIn';
@@ -172,13 +174,15 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
             setAllProjectsList(all);
           }
           if (live) {
+            const resolvedLiveBrochure = resolveBrochureUrl(live.brochureUrl);
             setProject((prev: any) => ({
               ...prev,
               ...live,
               brochureUrl:
-                live.brochureUrl !== undefined && live.brochureUrl !== null && live.brochureUrl !== ''
-                  ? live.brochureUrl
-                  : prev?.brochureUrl || (projectIndex !== -1 ? projectsData[projectIndex]?.brochureUrl : ''),
+                resolvedLiveBrochure !== ''
+                  ? resolvedLiveBrochure
+                  : resolveBrochureUrl(prev?.brochureUrl) ||
+                    (projectIndex !== -1 ? resolveBrochureUrl(projectsData[projectIndex]?.brochureUrl) : ''),
             }));
           }
         }
@@ -1716,7 +1720,10 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                 <div className="h-[480px] sm:h-[600px] w-full overflow-hidden rounded-[32px] border border-slate-100 shadow-xl my-4">
                   <iframe
                     title={`${project.name} Location Map`}
-                    src={project.mapEmbedUrl}
+                    src={resolveMapEmbedUrl(
+                      project.mapEmbedUrl,
+                      project.address || `${project.name} ${project.location}`
+                    )}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -1737,9 +1744,10 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                     </p>
                     <div className="pt-4 flex flex-wrap justify-center gap-3">
                       <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        href={resolveDirectionsUrl(
+                          project.mapEmbedUrl,
                           project.address || `${project.name} ${project.location}`
-                        )}`}
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-[#f12131] px-7 py-3.5 text-xs font-extrabold text-white shadow-lg hover:bg-[#d81928] transition-all hover:scale-105 active:scale-95 cursor-pointer"
@@ -1777,9 +1785,10 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                     </p>
 
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      href={resolveDirectionsUrl(
+                        project.mapEmbedUrl,
                         project.address || `${project.name} ${project.location}`
-                      )}`}
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex h-12 items-center gap-3 rounded-full border border-slate-200 bg-white pl-6 pr-2 text-sm font-bold text-slate-900 shadow-xs transition hover:shadow-md"
@@ -1826,11 +1835,10 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
               <FadeIn direction="right" distance={40} duration={0.8} delay={0.1} className="h-[480px] overflow-hidden rounded-[32px] border border-slate-100 bg-slate-100 shadow-md sm:h-[580px] lg:col-span-6">
                 <iframe
                   title={`${project.name} Location Map`}
-                  src={
-                    project.mapEmbedUrl && !project.mapEmbedUrl.includes('!6m8')
-                      ? project.mapEmbedUrl
-                      : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.7854619438317!2d80.06316277578278!3d12.857147717326888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f77864f14c27%3A0x882a1708f519543e!2sUrapakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                  }
+                  src={resolveMapEmbedUrl(
+                    project.mapEmbedUrl,
+                    project.address || `${project.name} ${project.location}`
+                  )}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
