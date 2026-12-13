@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { resolveMapEmbedUrl } from '@/lib/mapUtils';
 import {
   Save,
   ArrowLeft,
@@ -142,6 +143,7 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
 
   // Upload loading states
   const [isUploadingBrochure, setIsUploadingBrochure] = useState(false);
+  const [isResolvingMapUrl, setIsResolvingMapUrl] = useState(false);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
   const [isUploadingVideo, setIsUploadingVideo] = useState(false);
@@ -2010,10 +2012,50 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
               <input
                 type="text"
                 value={formData.mapEmbedUrl}
-                onChange={(e) => setFormData({ ...formData, mapEmbedUrl: e.target.value })}
-                placeholder="https://www.google.com/maps/embed?pb=..."
+                onChange={async (e) => {
+                  const val = e.target.value;
+                  const srcMatch = val.match(/src=["']([^"']+)["']/i);
+                  const cleaned = srcMatch ? srcMatch[1].trim() : val;
+                  setFormData((prev) => ({ ...prev, mapEmbedUrl: cleaned }));
+
+                  if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(cleaned.trim())) {
+                    setIsResolvingMapUrl(true);
+                    try {
+                      const res = await fetch(`/api/resolve-map?url=${encodeURIComponent(cleaned.trim())}`);
+                      if (res.ok) {
+                        const data = await res.json();
+                        if (data.embedUrl) {
+                          setFormData((prev) => ({ ...prev, mapEmbedUrl: data.embedUrl }));
+                        }
+                      }
+                    } catch {
+                      // Keep entered URL if resolution fails
+                    } finally {
+                      setIsResolvingMapUrl(false);
+                    }
+                  }
+                }}
+                placeholder="Paste Google Maps link (phone share, place URL, or iframe)"
                 className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-[#f12131]/20"
               />
+              {isResolvingMapUrl && (
+                <p className="mt-1.5 text-xs font-semibold text-[#29247c]">
+                  Resolving Google Maps short link to exact pin...
+                </p>
+              )}
+              {formData.mapEmbedUrl.trim() !== '' && !isResolvingMapUrl && (
+                <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 h-44">
+                  <iframe
+                    title="Map Location Preview"
+                    src={resolveMapEmbedUrl(formData.mapEmbedUrl, formData.address || formData.name)}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              )}
             </div>
 
             <div className="flex items-center gap-4 pt-6">

@@ -7,6 +7,7 @@ import { submitEnquiry } from '@/lib/cmsClient';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
+import { resolveBrochureUrl } from '@/lib/mediaUrl';
 
 interface BrochureRequestDetail {
   brochureUrl: string;
@@ -70,8 +71,10 @@ export default function BrochureDownloadModal() {
   };
 
   const triggerDownload = (url: string) => {
+    const resolvedUrl = resolveBrochureUrl(url);
+    if (!resolvedUrl) return;
     const link = document.createElement('a');
-    link.href = url;
+    link.href = resolvedUrl;
     link.download = '';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';

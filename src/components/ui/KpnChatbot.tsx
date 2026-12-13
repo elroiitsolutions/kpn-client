@@ -28,6 +28,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { ChatMessage } from '@/data/chatbotKnowledge';
+import { resolveBrochureUrl } from '@/lib/mediaUrl';
 import { ProjectItem } from '@/data/siteData';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
@@ -623,7 +624,7 @@ export default function KpnChatbot() {
                     <div className="mt-3 pt-2.5 border-t border-rose-100 flex items-center justify-between gap-2">
                       <span className="text-[10px] text-slate-500">Floor plans & layout maps</span>
                       <a
-                        href={msg.action.brochureDetails.brochureUrl}
+                        href={resolveBrochureUrl(msg.action.brochureDetails.brochureUrl)}
                         download
                         target="_blank"
                         rel="noopener noreferrer"

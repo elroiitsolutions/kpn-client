@@ -8,6 +8,7 @@ import {
   BlogPostItem,
   AwardItem,
 } from '@/data/siteData';
+import { resolveBrochureUrl } from './mediaUrl';
 
 export interface TestimonialItem {
   id?: string;
@@ -26,11 +27,11 @@ export const getCmsApiBaseUrl = (): string => {
   if (typeof window !== 'undefined') {
     const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if (!isLocal) {
-      return 'https://kpnbackend.elroiitsolutions.com/api';
+      return 'https://kpn-gcp.elroiitsolutions.com/api';
     }
   }
   if (process.env.NODE_ENV === 'production') {
-    return 'https://kpnbackend.elroiitsolutions.com/api';
+    return 'https://kpn-gcp.elroiitsolutions.com/api';
   }
   return 'http://localhost:5000/api';
 };
@@ -72,6 +73,7 @@ export async function getProjects(): Promise<ProjectItem[]> {
           projectArea: p.projectArea,
           plotSizes: p.plotSizes || p.projectArea,
           pricePerSqFt: p.pricePerSqFt,
+          brochureUrl: p.brochureUrl ? resolveBrochureUrl(p.brochureUrl) : undefined,
           amenities: p.amenities?.map((a: any) => (typeof a === 'string' ? a : a.name)) || [],
           details: {
             propertyType: p.propertyType || p.type,
@@ -580,7 +582,7 @@ export async function getVideos(): Promise<VideoItemCMS[]> {
   return [];
 }
 
-export { getBackendMediaUrl } from './mediaUrl';
+export { getBackendMediaUrl, resolveBrochureUrl } from './mediaUrl';
 
 export interface CareerItem {
   id: string;
