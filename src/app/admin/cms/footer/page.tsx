@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { PanelBottom, Save, CheckCircle, Plus, Trash2, RotateCcw } from 'lucide-react';
 import { api } from '@/lib/api';
+import ConfirmModal from '@/components/admin/ConfirmModal';
 
 const DEFAULT_FOOTER_DATA = {
   name: 'main_footer',
@@ -63,10 +64,23 @@ export default function AdminFooterCMSPage() {
     loadFooter();
   }, []);
 
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmText: string;
+    onConfirm: () => void;
+  } | null>(null);
+
   const handleResetToDefault = () => {
-    if (window.confirm('Reset footer to default website content?')) {
-      setFooter(DEFAULT_FOOTER_DATA);
-    }
+    setConfirmState({
+      title: 'Reset Footer to Default',
+      message: 'Are you sure you want to reset all footer content and links to the default website configuration?',
+      confirmText: 'Reset',
+      onConfirm: () => {
+        setFooter(DEFAULT_FOOTER_DATA);
+        setConfirmState(null);
+      },
+    });
   };
 
   const handleAddLink = (key: 'quickLinks' | 'importantLinks') => {
@@ -81,11 +95,20 @@ export default function AdminFooterCMSPage() {
   };
 
   const handleRemoveLink = (key: 'quickLinks' | 'importantLinks', idx: number) => {
-    const list = [...(footer[key] || [])];
-    list.splice(idx, 1);
-    setFooter({
-      ...footer,
-      [key]: list,
+    const item = footer[key]?.[idx];
+    setConfirmState({
+      title: 'Remove Footer Link',
+      message: `Are you sure you want to remove "${item?.label || 'this link'}" from the footer?`,
+      confirmText: 'Remove',
+      onConfirm: () => {
+        const list = [...(footer[key] || [])];
+        list.splice(idx, 1);
+        setFooter({
+          ...footer,
+          [key]: list,
+        });
+        setConfirmState(null);
+      },
     });
   };
 
@@ -411,6 +434,15 @@ export default function AdminFooterCMSPage() {
           </div>
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={!!confirmState}
+        onClose={() => setConfirmState(null)}
+        onConfirm={() => confirmState?.onConfirm()}
+        title={confirmState?.title || 'Confirm Action'}
+        message={confirmState?.message || ''}
+        confirmText={confirmState?.confirmText || 'Delete'}
+      />
     </form>
   );
 }

@@ -13,6 +13,7 @@ import {
   FolderTree,
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import ConfirmModal from '@/components/admin/ConfirmModal';
 
 const DEFAULT_MENU_ITEMS = [
   { label: 'Home', href: '/', order: 1, isEnabled: true, children: [] },
@@ -85,10 +86,23 @@ export default function AdminMenuCMSPage() {
     ]);
   };
 
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmText: string;
+    onConfirm: () => void;
+  } | null>(null);
+
   const handleResetToDefault = () => {
-    if (window.confirm('Reset navigation menu to default website structure?')) {
-      setItems(DEFAULT_MENU_ITEMS);
-    }
+    setConfirmState({
+      title: 'Reset Navigation Menu',
+      message: 'Are you sure you want to reset the navigation menu to the default website structure?',
+      confirmText: 'Reset',
+      onConfirm: () => {
+        setItems(DEFAULT_MENU_ITEMS);
+        setConfirmState(null);
+      },
+    });
   };
 
   const handleAddChildItem = (parentIdx: number) => {
@@ -272,7 +286,17 @@ export default function AdminMenuCMSPage() {
 
                   <button
                     type="button"
-                    onClick={() => setItems(items.filter((_, i) => i !== parentIdx))}
+                    onClick={() =>
+                      setConfirmState({
+                        title: 'Delete Menu Item',
+                        message: `Are you sure you want to delete "${item.label || 'this menu item'}" and any submenu links inside it?`,
+                        confirmText: 'Delete',
+                        onConfirm: () => {
+                          setItems(items.filter((_, i) => i !== parentIdx));
+                          setConfirmState(null);
+                        },
+                      })
+                    }
                     title="Delete Menu Item"
                     className="flex h-9 w-9 items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                   >
@@ -316,13 +340,21 @@ export default function AdminMenuCMSPage() {
 
                       <button
                         type="button"
-                        onClick={() => {
-                          const copy = [...items];
-                          copy[parentIdx].children = copy[parentIdx].children.filter(
-                            (_: any, ci: number) => ci !== childIdx
-                          );
-                          setItems(copy);
-                        }}
+                        onClick={() =>
+                          setConfirmState({
+                            title: 'Remove Submenu Link',
+                            message: `Are you sure you want to remove "${child.label || 'this submenu link'}"?`,
+                            confirmText: 'Remove',
+                            onConfirm: () => {
+                              const copy = [...items];
+                              copy[parentIdx].children = copy[parentIdx].children.filter(
+                                (_: any, ci: number) => ci !== childIdx
+                              );
+                              setItems(copy);
+                              setConfirmState(null);
+                            },
+                          })
+                        }
                         title="Remove Submenu Link"
                         className="flex h-8 w-8 items-center justify-center text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                       >
@@ -336,6 +368,15 @@ export default function AdminMenuCMSPage() {
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={!!confirmState}
+        onClose={() => setConfirmState(null)}
+        onConfirm={() => confirmState?.onConfirm()}
+        title={confirmState?.title || 'Confirm Action'}
+        message={confirmState?.message || ''}
+        confirmText={confirmState?.confirmText || 'Delete'}
+      />
     </form>
   );
 }

@@ -187,9 +187,16 @@ export default function Footer() {
                 className="h-[50px] sm:h-[60px] lg:h-[70px] w-auto object-contain"
               />
             </button>
-            <p className="text-sm font-bold text-white text-center">
-              {data.copyright}
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-bold text-white text-center">
+              <span>{data.copyright}</span>
+              <span className="text-white/40">|</span>
+              <Link
+                href="/privacy-policy"
+                className="text-white/90 hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Privacy Policy &amp; Terms
+              </Link>
+            </div>
           </div>
         </FadeIn>
 

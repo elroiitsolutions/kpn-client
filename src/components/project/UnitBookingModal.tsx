@@ -17,6 +17,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { submitEnquiry } from '@/lib/cmsClient';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 import { Block, Unit, Plot } from '@/components/admin/InventoryManager';
 import {
   Select,
@@ -263,6 +264,7 @@ export default function UnitBookingModal({
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
@@ -1029,6 +1031,13 @@ export default function UnitBookingModal({
                     />
                   </div>
                 </div>
+
+                {/* DND/NDNC Consent */}
+                <EnquiryConsentCheckbox
+                  id="unit-booking-modal-consent"
+                  checked={consentAccepted}
+                  onChange={setConsentAccepted}
+                />
 
                 {/* Submit Button */}
                 <button

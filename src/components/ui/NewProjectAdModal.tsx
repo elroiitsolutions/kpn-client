@@ -17,6 +17,7 @@ import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
 import { submitEnquiry } from '@/lib/cmsClient';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 const AD_IMAGE_PATH = '/images/guduvancherry-estates-launch.png';
 const LOGO_PATH = '/images/newlogoo.jpeg';
@@ -53,6 +54,7 @@ export default function NewProjectAdModal() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   // Trigger popup on slight scroll down
   useEffect(() => {
@@ -419,6 +421,12 @@ export default function NewProjectAdModal() {
                             />
                           </div>
                         </div>
+
+                        <EnquiryConsentCheckbox
+                          id="new-project-ad-consent"
+                          checked={consentAccepted}
+                          onChange={setConsentAccepted}
+                        />
 
                         <button
                           type="submit"
