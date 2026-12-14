@@ -10,6 +10,7 @@ import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } fro
 import { submitEnquiry } from '@/lib/cmsClient';
 import { ProjectItem } from '@/data/siteData';
 import { isUnoptimizedSrc } from '@/lib/imageUtils';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 interface SiteVisitModalProps {
   project: ProjectItem | null;
@@ -30,6 +31,7 @@ export default function SiteVisitModal({ project, isOpen, onClose }: SiteVisitMo
   const [errors, setErrors] = useState<{ name?: string; phone?: string; visitDate?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   if (!isOpen || !project) return null;
 
@@ -254,6 +256,13 @@ export default function SiteVisitModal({ project, isOpen, onClose }: SiteVisitMo
                   </select>
                 </div>
               </div>
+
+              {/* DND/NDNC Consent */}
+              <EnquiryConsentCheckbox
+                id="site-visit-modal-consent"
+                checked={consentAccepted}
+                onChange={setConsentAccepted}
+              />
 
               {/* Submit CTA */}
               <button

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { resolveMapEmbedUrl } from '@/lib/mapUtils';
+import ConfirmModal from '@/components/admin/ConfirmModal';
 import {
   Save,
   ArrowLeft,
@@ -296,12 +297,27 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
     setNewGalleryUrl('');
   };
 
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmText?: string;
+    onConfirm: () => void;
+  } | null>(null);
+
   // Remove Gallery Image
   const handleRemoveGalleryImage = (indexToRemove: number) => {
-    setFormData((prev) => ({
-      ...prev,
-      galleryImages: prev.galleryImages.filter((_: string, idx: number) => idx !== indexToRemove),
-    }));
+    setConfirmState({
+      title: 'Delete Gallery Photo',
+      message: 'Are you sure you want to remove this photo from the project gallery?',
+      confirmText: 'Delete',
+      onConfirm: () => {
+        setFormData((prev) => ({
+          ...prev,
+          galleryImages: prev.galleryImages.filter((_: string, idx: number) => idx !== indexToRemove),
+        }));
+        setConfirmState(null);
+      },
+    });
   };
 
   // Set Gallery Image as Cover
@@ -1558,9 +1574,17 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
                           <button
                             type="button"
                             onClick={() =>
-                              setFormData({
-                                ...formData,
-                                floorPlans: formData.floorPlans.filter((_: any, i: number) => i !== idx),
+                              setConfirmState({
+                                title: 'Delete Floor Plan',
+                                message: `Are you sure you want to delete this floor plan?`,
+                                confirmText: 'Delete',
+                                onConfirm: () => {
+                                  setFormData((prev) => ({
+                                    ...prev,
+                                    floorPlans: prev.floorPlans.filter((_: any, i: number) => i !== idx),
+                                  }));
+                                  setConfirmState(null);
+                                },
                               })
                             }
                             className="flex h-10 w-10 items-center justify-center rounded-xl text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
@@ -1886,9 +1910,17 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
                 <button
                   type="button"
                   onClick={() =>
-                    setFormData({
-                      ...formData,
-                      amenities: formData.amenities.filter((_: any, i: number) => i !== idx),
+                    setConfirmState({
+                      title: 'Delete Amenity',
+                      message: 'Are you sure you want to remove this amenity?',
+                      confirmText: 'Delete',
+                      onConfirm: () => {
+                        setFormData((prev) => ({
+                          ...prev,
+                          amenities: prev.amenities.filter((_: any, i: number) => i !== idx),
+                        }));
+                        setConfirmState(null);
+                      },
                     })
                   }
                   className="flex h-10 w-10 items-center justify-center rounded-xl text-red-500 hover:bg-red-50"
@@ -1986,9 +2018,17 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
                 <button
                   type="button"
                   onClick={() =>
-                    setFormData({
-                      ...formData,
-                      nearbyLocations: formData.nearbyLocations.filter((_: any, i: number) => i !== idx),
+                    setConfirmState({
+                      title: 'Delete Landmark',
+                      message: 'Are you sure you want to remove this nearby landmark?',
+                      confirmText: 'Delete',
+                      onConfirm: () => {
+                        setFormData((prev) => ({
+                          ...prev,
+                          nearbyLocations: prev.nearbyLocations.filter((_: any, i: number) => i !== idx),
+                        }));
+                        setConfirmState(null);
+                      },
                     })
                   }
                   className="flex h-10 w-10 items-center justify-center rounded-xl text-red-500 hover:bg-red-50"
@@ -2113,9 +2153,17 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
                   <button
                     type="button"
                     onClick={() =>
-                      setFormData({
-                        ...formData,
-                        faqs: formData.faqs.filter((_: any, i: number) => i !== idx),
+                      setConfirmState({
+                        title: 'Delete FAQ',
+                        message: `Are you sure you want to delete "${faq.question || 'this FAQ'}"?`,
+                        confirmText: 'Delete',
+                        onConfirm: () => {
+                          setFormData((prev) => ({
+                            ...prev,
+                            faqs: prev.faqs.filter((_: any, i: number) => i !== idx),
+                          }));
+                          setConfirmState(null);
+                        },
                       })
                     }
                     className="flex h-8 w-8 items-center justify-center rounded-lg text-red-500 hover:bg-red-50"
@@ -2186,6 +2234,15 @@ export default function ProjectForm({ initialData, isEdit = false }: ProjectForm
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={!!confirmState}
+        onClose={() => setConfirmState(null)}
+        onConfirm={() => confirmState?.onConfirm()}
+        title={confirmState?.title || 'Confirm Delete'}
+        message={confirmState?.message || ''}
+        confirmText={confirmState?.confirmText || 'Delete'}
+      />
     </form>
   );
 }

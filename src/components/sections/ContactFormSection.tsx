@@ -9,6 +9,7 @@ import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
 import SubmissionThankYouModal from '@/components/ui/SubmissionThankYouModal';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 import {
   Select,
   SelectTrigger,
@@ -27,6 +28,7 @@ export default function ContactFormSection() {
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState<{ name: string; phone: string }>({ name: '', phone: '' });
 
@@ -256,8 +258,17 @@ export default function ContactFormSection() {
                     </Select>
                   </div>
 
+                  {/* DND/NDNC Consent */}
+                  <div className="pt-1">
+                    <EnquiryConsentCheckbox
+                      id="contact-section-consent"
+                      checked={consentAccepted}
+                      onChange={setConsentAccepted}
+                    />
+                  </div>
+
                   {/* Bottom Actions Row */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-2">
                     <div className="text-left space-y-0.5">
                       <p className="text-sm font-semibold text-[#29247c]">
                         We&apos;re excited to connect with you!

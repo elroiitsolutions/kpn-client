@@ -8,6 +8,7 @@ import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { validateName, validatePhone, validateEmail } from '@/lib/formValidation';
 import { submitEnquiry } from '@/lib/cmsClient';
 import { ProjectItem } from '@/data/siteData';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 interface ProjectEnquiryModalProps {
   project: ProjectItem | null;
@@ -32,6 +33,7 @@ export default function ProjectEnquiryModal({
   const [errors, setErrors] = useState<{ name?: string; phone?: string; email?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   // Lock body scroll when modal is active, restore immediately when closed
   useEffect(() => {
@@ -294,6 +296,13 @@ export default function ProjectEnquiryModal({
                     className="w-full rounded-xl border border-slate-200 px-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-[#29247c] focus:outline-hidden focus:ring-1 focus:ring-[#29247c] resize-none"
                   />
                 </div>
+
+                {/* DND/NDNC Consent */}
+                <EnquiryConsentCheckbox
+                  id="project-enquiry-modal-consent"
+                  checked={consentAccepted}
+                  onChange={setConsentAccepted}
+                />
 
                 {/* Privacy and Trust */}
                 <div className="flex items-center gap-2 text-[11px] text-slate-500">

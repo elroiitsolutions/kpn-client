@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import FadeIn from '@/components/animation/FadeIn';
 import StaggerContainer from '@/components/animation/StaggerContainer';
 import StaggerItem from '@/components/animation/StaggerItem';
@@ -246,7 +247,7 @@ export default function AssociatePageTemplate({
       ========================================================= */}
       <section
         id="map-section"
-        className="overflow-hidden px-4 pb-24 sm:px-6 lg:px-10"
+        className="overflow-x-clip px-4 pt-2 pb-24 sm:px-6 lg:px-10"
       >
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 lg:grid-cols-2">
 
@@ -432,7 +433,11 @@ export default function AssociatePageTemplate({
                   <label className="text-xs leading-relaxed text-slate-600">
                     I authorise KPN Promoters Pvt Ltd and its representatives
                     to contact me with updates and notifications via Email /
-                    SMS / WhatsApp / Call. This will override on DND/NDNC.
+                    SMS / WhatsApp / Call. This will override on{' '}
+                    <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#29247c] underline underline-offset-2 hover:text-[#f12131]">
+                      DND / NDNC
+                    </Link>
+                    .
                   </label>
 
                 </div>

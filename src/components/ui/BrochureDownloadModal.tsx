@@ -8,6 +8,7 @@ import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
 import { resolveBrochureUrl } from '@/lib/mediaUrl';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 interface BrochureRequestDetail {
   brochureUrl: string;
@@ -27,6 +28,7 @@ export default function BrochureDownloadModal() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   useEffect(() => {
     const handleOpenBrochureModal = (e: Event) => {
@@ -317,6 +319,13 @@ export default function BrochureDownloadModal() {
                     className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 p-5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition hover:border-slate-300 focus:border-[#29247c] focus:bg-white focus:ring-4 focus:ring-[#29247c]/10"
                   />
                 </div>
+
+                {/* DND/NDNC Consent */}
+                <EnquiryConsentCheckbox
+                  id="brochure-modal-consent"
+                  checked={consentAccepted}
+                  onChange={setConsentAccepted}
+                />
 
                 {/* Submit & Download Button */}
                 <button

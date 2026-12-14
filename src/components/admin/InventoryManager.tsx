@@ -20,6 +20,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import ConfirmModal from '@/components/admin/ConfirmModal';
 import {
   Select,
   SelectContent,
@@ -295,9 +296,25 @@ export default function InventoryManager({
     onChange(recalculateStats(newBlocks, plots));
   };
 
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmText?: string;
+    onConfirm: () => void;
+  } | null>(null);
+
   const removeBlock = (blockId: string) => {
-    const newBlocks = blocks.filter((b) => b.blockId !== blockId);
-    onChange(recalculateStats(newBlocks, plots));
+    const target = blocks.find((b) => b.blockId === blockId);
+    setConfirmState({
+      title: 'Delete Block / Tower',
+      message: `Are you sure you want to delete "${target?.blockName || 'this block'}" and all floors/units inside it?`,
+      confirmText: 'Delete Block',
+      onConfirm: () => {
+        const newBlocks = blocks.filter((b) => b.blockId !== blockId);
+        onChange(recalculateStats(newBlocks, plots));
+        setConfirmState(null);
+      },
+    });
   };
 
   const getBlockConfig = (blockId: string): BlockConfig => {
@@ -345,8 +362,18 @@ export default function InventoryManager({
   const removeUnitType = (blockId: string, index: number) => {
     const config = getBlockConfig(blockId);
     if (config.unitTypes.length <= 1) return;
-    const newTypes = config.unitTypes.filter((_, i) => i !== index);
-    updateBlockConfig(blockId, { unitTypes: newTypes });
+    const typeName = config.unitTypes[index]?.name || 'this unit type';
+    setConfirmState({
+      title: 'Remove Unit Type',
+      message: `Are you sure you want to remove "${typeName}"?`,
+      confirmText: 'Remove',
+      onConfirm: () => {
+        const latest = getBlockConfig(blockId);
+        const newTypes = latest.unitTypes.filter((_, i) => i !== index);
+        updateBlockConfig(blockId, { unitTypes: newTypes });
+        setConfirmState(null);
+      },
+    });
   };
 
   const generateFloorsForBlock = (blockId: string) => {
@@ -505,8 +532,17 @@ export default function InventoryManager({
   };
 
   const removePlot = (plotId: string) => {
-    const newPlots = plots.filter((p) => p.plotId !== plotId);
-    onChange(recalculateStats(blocks, newPlots));
+    const plot = plots.find((p) => p.plotId === plotId);
+    setConfirmState({
+      title: 'Delete Plot',
+      message: `Are you sure you want to delete plot "${plot?.plotNumber || plotId}"?`,
+      confirmText: 'Delete Plot',
+      onConfirm: () => {
+        const newPlots = plots.filter((p) => p.plotId !== plotId);
+        onChange(recalculateStats(blocks, newPlots));
+        setConfirmState(null);
+      },
+    });
   };
 
   const handleLayoutImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -578,8 +614,16 @@ export default function InventoryManager({
                     <button
                       type="button"
                       onClick={() =>
-                        onChange({
-                          layoutImages: layoutImages.filter((_, i) => i !== idx),
+                        setConfirmState({
+                          title: 'Delete Layout Image',
+                          message: 'Are you sure you want to remove this layout plan image?',
+                          confirmText: 'Delete',
+                          onConfirm: () => {
+                            onChange({
+                              layoutImages: layoutImages.filter((_, i) => i !== idx),
+                            });
+                            setConfirmState(null);
+                          },
                         })
                       }
                       className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-lg bg-red-600/90 text-white opacity-0 group-hover:opacity-100 transition-opacity"
@@ -994,12 +1038,18 @@ export default function InventoryManager({
                                 type="number"
                                 min="1"
                                 max="100"
-                                value={config.floors}
-                                onChange={(e) =>
+                                value={config.floors === 0 ? '' : config.floors}
+                                onChange={(e) => {
+                                  const raw = e.target.value;
                                   updateBlockConfig(block.blockId, {
-                                    floors: parseInt(e.target.value, 10) || 1,
-                                  })
-                                }
+                                    floors: raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0),
+                                  });
+                                }}
+                                onBlur={() => {
+                                  if (!config.floors || config.floors < 1) {
+                                    updateBlockConfig(block.blockId, { floors: 1 });
+                                  }
+                                }}
                                 className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-[#f12131]/20"
                               />
                             </div>
@@ -1081,12 +1131,18 @@ export default function InventoryManager({
                                       type="number"
                                       min="1"
                                       max="6"
-                                      value={type.bathrooms}
-                                      onChange={(e) =>
+                                      value={type.bathrooms === 0 ? '' : type.bathrooms}
+                                      onChange={(e) => {
+                                        const raw = e.target.value;
                                         updateUnitType(block.blockId, idx, {
-                                          bathrooms: parseInt(e.target.value, 10) || 1,
-                                        })
-                                      }
+                                          bathrooms: raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0),
+                                        });
+                                      }}
+                                      onBlur={() => {
+                                        if (!type.bathrooms || type.bathrooms < 1) {
+                                          updateUnitType(block.blockId, idx, { bathrooms: 1 });
+                                        }
+                                      }}
                                       placeholder="Baths"
                                       className="h-8 w-full rounded-lg border border-slate-200 text-xs font-bold px-2 text-slate-700"
                                       title="Bathrooms"
@@ -1097,12 +1153,18 @@ export default function InventoryManager({
                                     <input
                                       type="number"
                                       min="100"
-                                      value={type.size}
-                                      onChange={(e) =>
+                                      value={type.size === 0 ? '' : type.size}
+                                      onChange={(e) => {
+                                        const raw = e.target.value;
                                         updateUnitType(block.blockId, idx, {
-                                          size: parseInt(e.target.value, 10) || 0,
-                                        })
-                                      }
+                                          size: raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0),
+                                        });
+                                      }}
+                                      onBlur={() => {
+                                        if (!type.size || type.size < 100) {
+                                          updateUnitType(block.blockId, idx, { size: 100 });
+                                        }
+                                      }}
                                       placeholder="Size Sq.Ft"
                                       className="h-8 w-full rounded-lg border border-slate-200 text-xs font-bold px-2 text-slate-700"
                                       title="Size (Sq.Ft)"
@@ -1114,12 +1176,18 @@ export default function InventoryManager({
                                       type="number"
                                       min="1"
                                       max="50"
-                                      value={type.count}
-                                      onChange={(e) =>
+                                      value={type.count === 0 ? '' : type.count}
+                                      onChange={(e) => {
+                                        const raw = e.target.value;
                                         updateUnitType(block.blockId, idx, {
-                                          count: parseInt(e.target.value, 10) || 1,
-                                        })
-                                      }
+                                          count: raw === '' ? 0 : Math.max(0, parseInt(raw, 10) || 0),
+                                        });
+                                      }}
+                                      onBlur={() => {
+                                        if (!type.count || type.count < 1) {
+                                          updateUnitType(block.blockId, idx, { count: 1 });
+                                        }
+                                      }}
                                       placeholder="Count/Floor"
                                       className="h-8 w-full rounded-lg border border-slate-200 text-xs font-bold px-2 text-slate-700"
                                       title="Count of this unit type per floor"
@@ -1293,23 +1361,31 @@ export default function InventoryManager({
                         <img src={img} alt="Floor" className="h-full w-full object-cover" />
                         <button
                           type="button"
-                          onClick={() => {
-                            const newImages = currentEditingFloor.floorChartImages?.filter(
-                              (_, i) => i !== idx
-                            );
-                            const newBlocks = blocks.map((b) => {
-                              if (b.blockId !== editingFloor.blockId) return b;
-                              return {
-                                ...b,
-                                floors: b.floors.map((f) =>
-                                  f.floorNumber === editingFloor.floorNumber
-                                    ? { ...f, floorChartImages: newImages }
-                                    : f
-                                ),
-                              };
-                            });
-                            onChange(recalculateStats(newBlocks, plots));
-                          }}
+                          onClick={() =>
+                            setConfirmState({
+                              title: 'Delete Floor Image',
+                              message: 'Are you sure you want to remove this floor plan image?',
+                              confirmText: 'Delete',
+                              onConfirm: () => {
+                                const newImages = currentEditingFloor.floorChartImages?.filter(
+                                  (_, i) => i !== idx
+                                );
+                                const newBlocks = blocks.map((b) => {
+                                  if (b.blockId !== editingFloor.blockId) return b;
+                                  return {
+                                    ...b,
+                                    floors: b.floors.map((f) =>
+                                      f.floorNumber === editingFloor.floorNumber
+                                        ? { ...f, floorChartImages: newImages }
+                                        : f
+                                    ),
+                                  };
+                                });
+                                onChange(recalculateStats(newBlocks, plots));
+                                setConfirmState(null);
+                              },
+                            })
+                          }
                           className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-md bg-red-600 text-white"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -1481,10 +1557,18 @@ export default function InventoryManager({
                           <td className="px-3 py-2 text-right">
                             <button
                               type="button"
-                              onClick={() => {
-                                const copy = currentEditingFloor.units.filter((_, i) => i !== idx);
-                                updateCurrentFloorUnits(copy);
-                              }}
+                              onClick={() =>
+                                setConfirmState({
+                                  title: 'Delete Unit',
+                                  message: `Are you sure you want to remove unit "${currentEditingFloor.units[idx]?.unitNumber || `#${idx + 1}`}"?`,
+                                  confirmText: 'Delete',
+                                  onConfirm: () => {
+                                    const copy = currentEditingFloor.units.filter((_, i) => i !== idx);
+                                    updateCurrentFloorUnits(copy);
+                                    setConfirmState(null);
+                                  },
+                                })
+                              }
                               className="text-slate-400 hover:text-red-600 p-1"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -1576,6 +1660,15 @@ export default function InventoryManager({
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        isOpen={!!confirmState}
+        onClose={() => setConfirmState(null)}
+        onConfirm={() => confirmState?.onConfirm()}
+        title={confirmState?.title || 'Confirm Delete'}
+        message={confirmState?.message || ''}
+        confirmText={confirmState?.confirmText || 'Delete'}
+      />
     </div>
   );
 }

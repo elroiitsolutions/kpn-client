@@ -20,6 +20,7 @@ import EmiCalculatorCard from '@/components/project/EmiCalculatorCard';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 import {
   MapPin,
   Layers,
@@ -624,6 +625,7 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
   const [inquiryError, setInquiryError] = useState<string | null>(null);
+  const [inquiryConsent, setInquiryConsent] = useState(false);
 
   const handleInquiryFirstNameChange = (val: string) => {
     const cleaned = cleanName(val);
@@ -675,6 +677,11 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
     setInquiryFieldErrors(newErrors);
 
     if (!firstNameRes.isValid || !lastNameRes.isValid || !emailRes.isValid || !phoneRes.isValid) {
+      return;
+    }
+
+    if (!inquiryConsent) {
+      setInquiryError('Please authorize KPN Promoters to contact you (DND / NDNC consent) before submitting.');
       return;
     }
 
@@ -2058,6 +2065,17 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
                             className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-sm font-semibold text-slate-800 outline-none placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-[#f12131]/30"
                           />
                         </div>
+
+                        <EnquiryConsentCheckbox
+                          id="project-detail-consent"
+                          checked={inquiryConsent}
+                          onChange={(val) => {
+                            setInquiryConsent(val);
+                            if (val && inquiryError?.includes('DND')) {
+                              setInquiryError(null);
+                            }
+                          }}
+                        />
 
                         <div className="flex justify-start pt-2">
                           <button

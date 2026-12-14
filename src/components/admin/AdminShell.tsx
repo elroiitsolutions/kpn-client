@@ -192,7 +192,7 @@ export default function AdminShell({ children }: AdminShellProps) {
   return (
     <SidebarProvider defaultOpen={true}>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         {/* Header with Dynamic Shadcn Breadcrumbs */}
         <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-6 backdrop-blur shadow-2xs font-sans">
           <div className="flex items-center gap-3.5 min-w-0">
