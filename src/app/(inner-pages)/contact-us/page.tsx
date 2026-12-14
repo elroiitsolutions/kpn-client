@@ -12,6 +12,7 @@ import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
 import SubmissionThankYouModal from '@/components/ui/SubmissionThankYouModal';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -24,6 +25,7 @@ export default function ContactPage() {
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
   const [errors, setErrors] = useState<{ firstName?: string; lastName?: string; phone?: string; email?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
   const [submittedInfo, setSubmittedInfo] = useState<{ name: string; phone: string }>({ name: '', phone: '' });
 
@@ -392,6 +394,13 @@ export default function ContactPage() {
                     focus:ring-2
                     focus:ring-[#f12131]/30
                   "
+                />
+
+                {/* DND/NDNC Consent */}
+                <EnquiryConsentCheckbox
+                  id="contact-page-consent"
+                  checked={consentAccepted}
+                  onChange={setConsentAccepted}
                 />
 
                 {/* Submit Button */}

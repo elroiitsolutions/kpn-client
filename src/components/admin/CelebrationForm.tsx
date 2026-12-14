@@ -18,6 +18,7 @@ import {
   Info,
 } from 'lucide-react';
 import { api } from '@/lib/api';
+import ConfirmModal from '@/components/admin/ConfirmModal';
 import {
   Select,
   SelectTrigger,
@@ -158,8 +159,16 @@ export default function CelebrationForm({ initialData, isEdit = false }: Celebra
     setNewImageUrl('');
   };
 
+  const [removeIndexConfirm, setRemoveIndexConfirm] = useState<number | null>(null);
+
   // Remove photo from gallery
   const handleRemoveGalleryImage = (indexToRemove: number) => {
+    setRemoveIndexConfirm(indexToRemove);
+  };
+
+  const confirmRemoveGalleryImage = () => {
+    if (removeIndexConfirm === null) return;
+    const indexToRemove = removeIndexConfirm;
     setFormData((prev) => {
       const updated = prev.gallery.filter((_, idx) => idx !== indexToRemove);
       return {
@@ -168,6 +177,7 @@ export default function CelebrationForm({ initialData, isEdit = false }: Celebra
         image: updated.length > 0 ? (prev.image === prev.gallery[indexToRemove] ? updated[0] : prev.image) : '',
       };
     });
+    setRemoveIndexConfirm(null);
   };
 
   // Set photo as primary cover
@@ -642,6 +652,15 @@ export default function CelebrationForm({ initialData, isEdit = false }: Celebra
           </div>
         </div>
       </form>
+
+      <ConfirmModal
+        isOpen={removeIndexConfirm !== null}
+        onClose={() => setRemoveIndexConfirm(null)}
+        onConfirm={confirmRemoveGalleryImage}
+        title="Remove Gallery Photo"
+        message="Are you sure you want to remove this photo from the gallery?"
+        confirmText="Remove"
+      />
     </div>
   );
 }

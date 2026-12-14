@@ -7,6 +7,7 @@ import { submitEnquiry } from '@/lib/cmsClient';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
+import EnquiryConsentCheckbox from '@/components/ui/EnquiryConsentCheckbox';
 
 export default function ScrollQuoteModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,6 +22,7 @@ export default function ScrollQuoteModal() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [consentAccepted, setConsentAccepted] = useState(false);
 
   // Trigger popup when user scrolls past 20% or 300px
   useEffect(() => {
@@ -281,6 +283,13 @@ export default function ScrollQuoteModal() {
                     className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 p-5 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition hover:border-slate-300 focus:border-[#29247c] focus:bg-white focus:ring-4 focus:ring-[#29247c]/10"
                   />
                 </div>
+
+                {/* DND/NDNC Consent */}
+                <EnquiryConsentCheckbox
+                  id="scroll-quote-consent"
+                  checked={consentAccepted}
+                  onChange={setConsentAccepted}
+                />
 
                 {/* Submit Button */}
                 <button

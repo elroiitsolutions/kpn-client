@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { submitEnquiry } from '@/lib/cmsClient';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
@@ -479,7 +480,11 @@ export default function JointDevelopmentForm() {
         />
         <label className="text-xs leading-relaxed text-slate-600 select-none">
           I authorise KPN Promoters Pvt Ltd and its representatives to contact me with updates and
-          notifications via Email / SMS / WhatsApp / Call. This will override on DND/NDNC.
+          notifications via Email / SMS / WhatsApp / Call. This will override on{' '}
+          <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#29247c] underline underline-offset-2 hover:text-[#f12131]">
+            DND / NDNC
+          </Link>
+          .
         </label>
       </div>
 
