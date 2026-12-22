@@ -4,6 +4,14 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, CheckCircle2, Send } from 'lucide-react';
 import { submitEnquiry } from '@/lib/cmsClient';
+import { SELL_DO_PROJECTS } from '@/lib/sellDoProjects';
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '@/components/ui/select';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
@@ -16,10 +24,11 @@ export default function ScrollQuoteModal() {
     name: '',
     email: '',
     phone: '',
+    projectName: '',
     message: '',
   });
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; project?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [consentAccepted, setConsentAccepted] = useState(false);
@@ -96,15 +105,17 @@ export default function ScrollQuoteModal() {
     const nameRes = validateName(formData.name);
     const emailRes = validateEmail(formData.email, true);
     const phoneRes = validatePhone(formData.phone, selectedCountry, true);
+    const projectError = formData.projectName ? '' : 'Please select a project.';
 
     const newErrors = {
       name: nameRes.error,
       email: emailRes.error,
       phone: phoneRes.error,
+      project: projectError,
     };
     setErrors(newErrors);
 
-    if (!nameRes.isValid || !emailRes.isValid || !phoneRes.isValid) {
+    if (!nameRes.isValid || !emailRes.isValid || !phoneRes.isValid || projectError) {
       return;
     }
 
@@ -114,10 +125,19 @@ export default function ScrollQuoteModal() {
         name: formData.name.trim(),
         phone: `${selectedCountry.dialCode} ${formData.phone.trim()}`,
         email: formData.email.trim(),
+        projectName: formData.projectName,
         message: formData.message.trim(),
         source: 'Scroll Popup Quote',
       });
       setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        projectName: '',
+        message: '',
+      });
+      setErrors({});
       setTimeout(() => {
         handleClose();
       }, 2500);
@@ -268,6 +288,46 @@ export default function ScrollQuoteModal() {
                   {errors.email && (
                     <p className="mt-1.5 px-1 text-xs font-semibold text-red-600 animate-in fade-in duration-200">
                       {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                {/* Project Selection (Compulsory) */}
+                <div>
+                  <Select
+                    value={formData.projectName}
+                    onValueChange={(val) => {
+                      setFormData((prev) => ({ ...prev, projectName: val }));
+                      if (errors.project && val) {
+                        setErrors((prev) => ({ ...prev, project: '' }));
+                      }
+                    }}
+                  >
+                    <SelectTrigger
+                      suppressHydrationWarning
+                      className={`h-13 w-full rounded-2xl border px-5 text-sm font-semibold outline-none transition hover:border-slate-300 focus:bg-white focus:ring-4 cursor-pointer shadow-none ${
+                        errors.project
+                          ? 'border-red-400 bg-red-50/40 text-red-900 focus:border-red-500 focus:ring-red-400/20'
+                          : 'border-slate-200 bg-slate-50/70 text-slate-900 focus:border-[#29247c] focus:ring-[#29247c]/10'
+                      }`}
+                    >
+                      <SelectValue placeholder="Select Project *" />
+                    </SelectTrigger>
+                    <SelectContent className="z-[10050] rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+                      {SELL_DO_PROJECTS.map((projectName) => (
+                        <SelectItem
+                          key={projectName}
+                          value={projectName}
+                          className="rounded-xl font-semibold py-2.5 text-slate-700"
+                        >
+                          {projectName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.project && (
+                    <p className="mt-1.5 px-1 text-xs font-semibold text-red-600 animate-in fade-in duration-200">
+                      {errors.project}
                     </p>
                   )}
                 </div>
