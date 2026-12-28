@@ -1,15 +1,37 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+
+function formatProjectNameFromSlug(slug: string): string {
+  const upperAcronyms = new Set(['kpn', 'dgm', 'avp', 'nri', 'sban', 'ii', 'iii']);
+  return decodeURIComponent(slug)
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((word) =>
+      upperAcronyms.has(word.toLowerCase())
+        ? word.toUpperCase()
+        : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    )
+    .join(' ');
+}
 
 export default function WhatsAppFloatingButton() {
   const [isHovered, setIsHovered] = useState(false);
+  const pathname = usePathname();
 
-  const phoneNumber = '+91 8925924128';
-  const defaultMessage = encodeURIComponent(
-    'Hello there! I am chatting from www.kpnpromoters.in website!'
-  );
-  const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${defaultMessage}`;
+  const phoneNumber = '918925979769';
+
+  const projectSlugMatch = pathname?.match(/^\/projects\/([^/]+)/);
+  const projectName = projectSlugMatch?.[1]
+    ? formatProjectNameFromSlug(projectSlugMatch[1])
+    : '';
+
+  const messageText = projectName
+    ? `Hi, I visited your website and I'm interested in ${projectName}. Please send me the price list, floor plans and brochure.`
+    : "Hi, I visited your website and I'm interested in your properties. Please send me the price list, floor plans and brochure for your latest project.";
+
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageText)}`;
 
   return (
     <div className="fixed bottom-20 right-6 z-50 flex items-center">

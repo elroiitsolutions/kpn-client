@@ -8,6 +8,14 @@ import FadeIn from '@/components/animation/FadeIn';
 import StaggerContainer from '@/components/animation/StaggerContainer';
 import StaggerItem from '@/components/animation/StaggerItem';
 import { submitEnquiry } from '@/lib/cmsClient';
+import { SELL_DO_PROJECTS } from '@/lib/sellDoProjects';
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '@/components/ui/select';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
@@ -20,10 +28,11 @@ export default function ContactPage() {
     lastName: '',
     phone: '',
     email: '',
+    projectName: '',
     message: '',
   });
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
-  const [errors, setErrors] = useState<{ firstName?: string; lastName?: string; phone?: string; email?: string }>({});
+  const [errors, setErrors] = useState<{ firstName?: string; lastName?: string; phone?: string; email?: string; project?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
@@ -67,16 +76,18 @@ export default function ContactPage() {
     const lastNameRes = formData.lastName.trim() ? validateName(formData.lastName, 'Last name') : { isValid: true, error: '' };
     const emailRes = validateEmail(formData.email, true);
     const phoneRes = validatePhone(formData.phone, selectedCountry, true);
+    const projectError = formData.projectName ? '' : 'Please select a project.';
 
     const newErrors = {
       firstName: firstNameRes.error,
       lastName: lastNameRes.error,
       email: emailRes.error,
       phone: phoneRes.error,
+      project: projectError,
     };
     setErrors(newErrors);
 
-    if (!firstNameRes.isValid || !lastNameRes.isValid || !emailRes.isValid || !phoneRes.isValid) {
+    if (!firstNameRes.isValid || !lastNameRes.isValid || !emailRes.isValid || !phoneRes.isValid || projectError) {
       return;
     }
 
@@ -90,6 +101,7 @@ export default function ContactPage() {
         name: currentName,
         phone: currentPhone,
         email: formData.email.trim(),
+        projectName: formData.projectName,
         message: formData.message.trim(),
         source: 'Contact Page',
       });
@@ -99,6 +111,7 @@ export default function ContactPage() {
         lastName: '',
         phone: '',
         email: '',
+        projectName: '',
         message: '',
       });
       setSelectedCountry(DEFAULT_COUNTRY);
@@ -362,6 +375,46 @@ export default function ContactPage() {
                       </p>
                     )}
                   </div>
+                </div>
+
+                {/* Project Selection (Compulsory) */}
+                <div>
+                  <Select
+                    value={formData.projectName}
+                    onValueChange={(val) => {
+                      setFormData((prev) => ({ ...prev, projectName: val }));
+                      if (errors.project && val) {
+                        setErrors((prev) => ({ ...prev, project: '' }));
+                      }
+                    }}
+                  >
+                    <SelectTrigger
+                      suppressHydrationWarning
+                      className={`h-[54px] w-full rounded-full border px-7 text-sm font-semibold outline-none transition shadow-none cursor-pointer ${
+                        errors.project
+                          ? 'border-red-400 bg-red-50/40 text-red-900 focus:ring-2 focus:ring-red-400/30'
+                          : 'border-0 bg-[#f3f3f3] text-slate-800 focus:bg-[#eeeeee] focus:ring-2 focus:ring-[#f12131]/30'
+                      }`}
+                    >
+                      <SelectValue placeholder="Select Project *" />
+                    </SelectTrigger>
+                    <SelectContent className="z-[10050] rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+                      {SELL_DO_PROJECTS.map((projectName) => (
+                        <SelectItem
+                          key={projectName}
+                          value={projectName}
+                          className="rounded-xl font-semibold py-2.5 text-slate-700"
+                        >
+                          {projectName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {errors.project && (
+                    <p className="mt-1.5 px-3 text-xs font-semibold text-red-600 animate-in fade-in duration-200">
+                      {errors.project}
+                    </p>
+                  )}
                 </div>
 
                 {/* Message Textarea */}

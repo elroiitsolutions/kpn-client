@@ -5,6 +5,7 @@ import Image from 'next/image';
 import RunningPillBadge from '../ui/RunningPillBadge';
 import FadeIn from '../animation/FadeIn';
 import { submitEnquiry } from '@/lib/cmsClient';
+import { SELL_DO_PROJECTS } from '@/lib/sellDoProjects';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, cleanEmail, validateEmail, validatePhone } from '@/lib/formValidation';
@@ -23,10 +24,10 @@ export default function ContactFormSection() {
     name: '',
     email: '',
     phone: '',
-    inquiry: '',
+    projectName: '',
   });
   const [selectedCountry, setSelectedCountry] = useState<Country>(DEFAULT_COUNTRY);
-  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string; project?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -61,15 +62,17 @@ export default function ContactFormSection() {
     const nameRes = validateName(formData.name);
     const emailRes = validateEmail(formData.email, true);
     const phoneRes = validatePhone(formData.phone, selectedCountry, true);
+    const projectError = formData.projectName ? '' : 'Please select a project.';
 
     const newErrors = {
       name: nameRes.error,
       email: emailRes.error,
       phone: phoneRes.error,
+      project: projectError,
     };
     setErrors(newErrors);
 
-    if (!nameRes.isValid || !emailRes.isValid || !phoneRes.isValid) {
+    if (!nameRes.isValid || !emailRes.isValid || !phoneRes.isValid || projectError) {
       return;
     }
 
@@ -83,16 +86,17 @@ export default function ContactFormSection() {
         name: currentName,
         phone: currentPhone,
         email: formData.email.trim(),
-        message: formData.inquiry ? `Inquiry regarding: ${formData.inquiry}` : 'General Inquiry',
+        projectName: formData.projectName,
+        message: `Inquiry regarding: ${formData.projectName}`,
         source: 'Website Contact Section',
       });
       setSubmitted(true);
-      setFormData({ name: '', email: '', phone: '', inquiry: '' });
+      setFormData({ name: '', email: '', phone: '', projectName: '' });
       setSelectedCountry(DEFAULT_COUNTRY);
       setErrors({});
     } catch {
       setSubmitted(true);
-      setFormData({ name: '', email: '', phone: '', inquiry: '' });
+      setFormData({ name: '', email: '', phone: '', projectName: '' });
       setErrors({});
     } finally {
       setIsSubmitting(false);
@@ -232,30 +236,44 @@ export default function ContactFormSection() {
                         }}
                       />
                     </div>
-                    <Select
-                      value={formData.inquiry}
-                      onValueChange={(val) =>
-                        setFormData({ ...formData, inquiry: val })
-                      }
-                    >
-                      <SelectTrigger suppressHydrationWarning className="w-full h-[54px] rounded-full border border-slate-100 bg-slate-50/80 px-6 text-sm font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-400/60 focus:border-transparent transition-all shadow-none cursor-pointer">
-                        <SelectValue placeholder="You inquiry about..." />
-                      </SelectTrigger>
-                      <SelectContent className="rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
-                        <SelectItem value="residential" className="rounded-xl font-semibold py-2.5 text-slate-700">
-                          Residential Property
-                        </SelectItem>
-                        <SelectItem value="commercial" className="rounded-xl font-semibold py-2.5 text-slate-700">
-                          Commercial Property
-                        </SelectItem>
-                        <SelectItem value="jv" className="rounded-xl font-semibold py-2.5 text-slate-700">
-                          Our Venture
-                        </SelectItem>
-                        <SelectItem value="other" className="rounded-xl font-semibold py-2.5 text-slate-700">
-                          General Inquiry
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <div>
+                      <Select
+                        value={formData.projectName}
+                        onValueChange={(val) => {
+                          setFormData((prev) => ({ ...prev, projectName: val }));
+                          if (errors.project && val) {
+                            setErrors((prev) => ({ ...prev, project: '' }));
+                          }
+                        }}
+                      >
+                        <SelectTrigger
+                          suppressHydrationWarning
+                          className={`w-full h-[54px] rounded-full border px-6 text-sm font-semibold focus:bg-white focus:outline-none focus:ring-2 transition-all shadow-none cursor-pointer ${
+                            errors.project
+                              ? 'border-red-400 bg-red-50/40 text-red-900 focus:ring-red-400/40'
+                              : 'border-slate-100 bg-slate-50/80 text-slate-800 focus:ring-red-400/60 focus:border-transparent'
+                          }`}
+                        >
+                          <SelectValue placeholder="Select Project *" />
+                        </SelectTrigger>
+                        <SelectContent className="z-[10050] rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+                          {SELL_DO_PROJECTS.map((projectName) => (
+                            <SelectItem
+                              key={projectName}
+                              value={projectName}
+                              className="rounded-xl font-semibold py-2.5 text-slate-700"
+                            >
+                              {projectName}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {errors.project && (
+                        <p className="mt-1.5 px-3 text-xs font-semibold text-red-600 animate-in fade-in duration-200">
+                          {errors.project}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   {/* DND/NDNC Consent */}

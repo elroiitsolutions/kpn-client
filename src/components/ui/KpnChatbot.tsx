@@ -30,6 +30,14 @@ import {
 import { ChatMessage } from '@/data/chatbotKnowledge';
 import { resolveBrochureUrl } from '@/lib/mediaUrl';
 import { ProjectItem } from '@/data/siteData';
+import { SELL_DO_PROJECTS } from '@/lib/sellDoProjects';
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '@/components/ui/select';
 import PhoneInputWithCountry from '@/components/ui/PhoneInputWithCountry';
 import { Country, DEFAULT_COUNTRY } from '@/lib/countryCodes';
 import { cleanName, validateName, validatePhone } from '@/lib/formValidation';
@@ -48,8 +56,9 @@ export default function KpnChatbot() {
   // Lead capture states
   const [leadName, setLeadName] = useState('');
   const [leadPhone, setLeadPhone] = useState('');
+  const [leadProject, setLeadProject] = useState('');
   const [leadCountry, setLeadCountry] = useState<Country>(DEFAULT_COUNTRY);
-  const [leadErrors, setLeadErrors] = useState<{ name?: string; phone?: string }>({});
+  const [leadErrors, setLeadErrors] = useState<{ name?: string; phone?: string; project?: string }>({});
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
   const [activeProjectContext, setActiveProjectContext] = useState<string>('');
@@ -223,13 +232,16 @@ export default function KpnChatbot() {
 
     const nameRes = leadName.trim() ? validateName(leadName) : { isValid: true, error: '' };
     const phoneRes = validatePhone(leadPhone, leadCountry, true);
+    const selectedProjectName = leadProject || activeProjectContext;
+    const projectError = selectedProjectName ? '' : 'Please select a project.';
 
     setLeadErrors({
       name: nameRes.error,
       phone: phoneRes.error,
+      project: projectError,
     });
 
-    if (!nameRes.isValid || !phoneRes.isValid) return;
+    if (!nameRes.isValid || !phoneRes.isValid || projectError) return;
 
     setIsSubmittingLead(true);
     const fullPhone = `${leadCountry.dialCode} ${leadPhone.trim()}`;
@@ -240,6 +252,7 @@ export default function KpnChatbot() {
         body: JSON.stringify({
           name: leadName.trim(),
           phone: fullPhone,
+          project: selectedProjectName,
           notes: 'Chatbot site visit request',
         }),
       });
@@ -863,6 +876,45 @@ export default function KpnChatbot() {
                             }));
                           }}
                         />
+                      </div>
+
+                      <div>
+                        <Select
+                          value={leadProject || activeProjectContext}
+                          onValueChange={(val) => {
+                            setLeadProject(val);
+                            if (leadErrors.project && val) {
+                              setLeadErrors((prev) => ({ ...prev, project: '' }));
+                            }
+                          }}
+                        >
+                          <SelectTrigger
+                            suppressHydrationWarning
+                            className={`h-9 w-full rounded-xl border px-3 text-xs outline-none transition shadow-none cursor-pointer ${
+                              leadErrors.project
+                                ? 'border-red-400 bg-red-50/40 text-red-900'
+                                : 'border-slate-300 bg-white text-slate-800 focus:border-[#29247c]'
+                            }`}
+                          >
+                            <SelectValue placeholder="Select Project *" />
+                          </SelectTrigger>
+                          <SelectContent className="z-[10050] rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl">
+                            {SELL_DO_PROJECTS.map((projectName) => (
+                              <SelectItem
+                                key={projectName}
+                                value={projectName}
+                                className="rounded-lg text-xs font-semibold py-2 text-slate-700"
+                              >
+                                {projectName}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        {leadErrors.project && (
+                          <p className="mt-1 px-1 text-[10px] font-semibold text-red-600">
+                            {leadErrors.project}
+                          </p>
+                        )}
                       </div>
 
                       <button
