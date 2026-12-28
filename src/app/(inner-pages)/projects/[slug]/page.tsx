@@ -869,8 +869,10 @@ export default function ProjectCategoryOrDetailPage({ params }: PageProps) {
               Enquire Now
             </button>
             <a
-              href={`https://wa.me/917338834233?text=${encodeURIComponent(
-                `Hello KPN Team, I would like to download the brochure and get details for ${project.name} in ${project.location}.`
+              href={`https://wa.me/918925979769?text=${encodeURIComponent(
+                `Hi, I visited your website and I'm interested in ${project.name}${
+                  project.location ? ` in ${project.location}` : ''
+                }. Please send me the price list, floor plans and brochure.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

@@ -319,10 +319,10 @@ export default function ProjectsSection() {
 
   // Open WhatsApp with Price Sheet enquiry
   const handleOpenPriceSheet = (project: any) => {
-    const phone = '917338834233';
-    const message = `Hello KPN Team, I am interested in ${project.name}${
+    const phone = '918925979769';
+    const message = `Hi, I visited your website and I'm interested in ${project.name}${
       project.location ? ` in ${project.location}` : ''
-    }. Please share the latest Price Sheet and pricing details.`;
+    }. Please send me the price list, floor plans and brochure.`;
     const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     if (typeof window !== 'undefined') {
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -644,10 +644,10 @@ export default function ProjectsSection() {
 
                           {/* Button 2: Price Sheet (Direct WhatsApp Enquiry) */}
                           <a
-                            href={`https://wa.me/917338834233?text=${encodeURIComponent(
-                              `Hello KPN Team, I am interested in ${project.name}${
+                            href={`https://wa.me/918925979769?text=${encodeURIComponent(
+                              `Hi, I visited your website and I'm interested in ${project.name}${
                                 project.location ? ` in ${project.location}` : ''
-                              }. Please share the latest Price Sheet and pricing details.`
+                              }. Please send me the price list, floor plans and brochure.`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
